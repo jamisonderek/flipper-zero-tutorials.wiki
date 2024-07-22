@@ -63,7 +63,7 @@ The most common JavaScript pattern seems to be:
 - Stop USB drive
 
 ## Globals
-As of 6/21/2024 the supported modules are as follows:
+As of 7/21/2024 the supported modules are as follows:
 |Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
 |-|-|-|-|-|-|-|
 |[console](#globals-console)|Console object for logging||||||
@@ -265,14 +265,14 @@ die("Crashing"); // Exits with error message.
 ```
 
 ## Supported Modules
-As of 6/21/2024 the supported modules are as follows:
+As of 7/21/2024 the supported modules are as follows:
 |Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
 |-|-|-|-|-|-|-|
 |[badusb](#badusb)|Send keystrokes as hid|missing: [quit](#badusb-quit), [altPrint](#badusb-alt-print), [altPrintln](#badusb-alt-println), [num0-num9](#badusb-keys)||||missing: layout_path parameter in [setup](#badusb-setup)|
 |[blebeacon](#blebeacon)|Send BLE events|not implemented|||||
 |[dialog](#dialog)|Show dialog, select File|missing: [pickFile](#dialog-pick-file)|||||
 |[flipper](#flipper)|Device info||||||
-|[gpio](#gpio)|Input/Output hardware pins|not implemented|||missing readAnalog, startAnalog, stopAnalog|missing readAnalog, startAnalog, stopAnalog|
+|[gpio](#gpio)|Input/Output hardware pins|not implemented||||missing readAnalog, startAnalog, stopAnalog|
 |[keyboard](#keyboard)|Text and Byte input|not implemented||missing feature: add_illegal_symbols|missing feature: add_illegal_symbols|missing feature: add_illegal_symbols|
 |[math](#math)|Math functions||||||
 |[notification](#notification)|LED sequences||||||
