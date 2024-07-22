@@ -278,7 +278,7 @@ As of 7/21/2024 the supported modules are as follows:
 |[notification](#notification)|LED sequences||||||
 |[serial](#serial)|Serial port|missing: end, readAny|||||
 |[storage](#storage)|Flipper SD Card files|not implemented||not implemented||missing: [append](#storage-append), [copy](#storage-copy), [move](#storage-move), [mkdir](#storage-mkdir)|
-|[subghz](#subghz)|Sub-GHz Radio|not implemented|||||
+|[subghz](#subghz)|Sub-GHz Radio|not implemented||||missing: end. [transmitFile](#subghz-transmit-file) has no `repeat`|
 |[submenu](#submenu)|Submenu||||||
 |[textbox](#textbox)|Textbox|||||emptyText instead of clearText|
 |[usbdisk](#usbdisk)|USB disk images|not implemented|||||
@@ -1098,6 +1098,7 @@ let subghz = require("subghz");
 
 subghz is used for accessing the subghz radio (CC1101) on the Flipper Zero.
 
+- [`end`](#subghz-end)`() : undefined`
 - [`getFrequency`](#subghz-get-frequency)`() : number`
 - [`getRssi`](#subghz-get-rssi)`() : number | error`
 - [`getState`](#subghz-get-state)`() : string`
@@ -1107,6 +1108,14 @@ subghz is used for accessing the subghz radio (CC1101) on the Flipper Zero.
 - [`setRx`](#subghz-set-rx)`() : undefined`
 - [`setup`](#subghz-setup)`() : undefined`
 - [`transmitFile`](#subghz-transmit-file)`(file: string) : boolean | undefined | error`
+
+### subghz-end
+
+The `end` function allows you to call [`setup`](#subghz-setup) again, checking for an external module.
+
+```
+subghz.end();
+```
 
 ### subghz-get-frequency
 
@@ -1182,9 +1191,13 @@ subghz.setup();
 
 The `transmitFile` function sets a subghz file.  The '.sub' file can use a supported protocol or it can use `RAW` format.  The file is sent on the frequency specified in the file, and the `getFrequency` value is updated.  If the file is successful sent the function will return `true`.
 
+You can pass a `repeat` count as a second parameter to `transmitFile`.  If set, the signal will be repeated the number of times requested.  (NOTE: This feature is not available on Xtreme FW).
+
 ```js
 let result = subghz.transmitFile("/ext/subghz/demo.sub");
 if (result) { print("sent"); } else { print("failed to send"); }
+
+subghz.transmitFile("/ext/subghz/demo.sub", 3); // Repeat signal 3 times.
 ```
 
 ## submenu
