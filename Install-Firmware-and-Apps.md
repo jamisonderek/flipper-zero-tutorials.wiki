@@ -15,8 +15,8 @@ If you just want to install custom firmware (and not custom applications), a web
   - [Official](https://lab.flipper.net/) choose "Install"
   - [RogueMaster](https://github.com/RogueMaster/flipperzero-firmware-wPlugins/releases) choose "WEB INSTALLER"
   - [Unleashed](https://github.com/DarkFlippers/unleashed-firmware/releases) choose "Version with Extra apps - Install via Web Updater"
-  - [Xtreme](https://flipper-xtre.me/update/) choose "Flash"
-  - [momentum](https://momentum-fw.dev/update) choose "Install"
+  - [Momentum](https://momentum-fw.dev/update) choose "Install"
+  - [Xtreme - no longer under development](https://flipper-xtre.me/update/) choose "Flash"
 
 You can also install applications from the Official apps hub. Open a Chrome based browser, connect your Flipper to your computer and load [https://lab.flipper.net/apps](https://lab.flipper.net/apps).  Click the `Install` button to install an app.  If you are on custom firmware, the application may not work (but following the directions below and building it yourself may work).
 
@@ -48,18 +48,21 @@ We need the SDK API version to match what we are running on our Flipper Zero. Th
   - Official firmware:
     - `git clone --recursive https://github.com/flipperdevices/flipperzero-firmware.git`
     - `cd flipperzero-firmware`
+  - Momentum firmware:
+    - `git clone --recursive https://github.com/Next-Flip/Momentum-Firmware momentum-firmware`
+    - `cd momentum`
   - RogueMaster firmware:
     - `git clone --recursive https://github.com/RogueMaster/flipperzero-firmware-wPlugins.git roguemaster-firmware`
     - `cd roguemaster-firmware`
   - Unleashed firmware:
     - `git clone --recursive https://github.com/DarkFlippers/unleashed-firmware.git`
     - `cd unleashed-firmware`
-  - Xtreme firmware:
+  - Xtreme firmware: (no longer under development)
     - `git clone --recursive https://github.com/Flipper-XFW/Xtreme-Firmware.git xtreme-firmware`
     - `cd xtreme-firmware`
-  - Momentum firmware:
-    - `git clone --recurisve https://github.com/Next-Flip/Momentum-Firmware momentum-firmware`
-    - `cd momentum`
+  - SquachWare firmware: (no longer under development)
+    - `git clone --recursive https://github.com/skizzophrenic/SquachWare-CFW.git squach-firmware`
+    - `cd squach-firmware`
 ## Step 4: Choose the branch
   - Official:
     - Release branch: (Stable release)
@@ -68,6 +71,10 @@ We need the SDK API version to match what we are running on our Flipper Zero. Th
       - `git checkout release-candidate`
     - Dev branch: (Latest version, may be unstable)
       - `git checkout dev`
+  - Momentum
+    - Dev branch: (Latest, may be unstable)
+      - `git checkout dev`
+    - Release: (see tags and choose highest version)
   - RogueMaster: 420 (Latest version)
     - `git checkout 420`
   - Unleashed:
@@ -80,10 +87,6 @@ We need the SDK API version to match what we are running on our Flipper Zero. Th
       - `git checkout main`
     - Dev branch: (Latest, may be unstable)
       - `git checkout dev`
-  - Momentum
-    - Dev branch: (Latest, may be unstable)
-      - `git checkout dev`
-    - Release: (see tags and choose highest version)
 ## Step 5 (Optional): Install VS Code support
 
   The following command will update the `.vscode` folder so that it has all of the required files for VS Code.  If you have VS Code installed on your computer, I recommend doing this step, so that later if you choose to use VS Code you will already have the Flipper support files.
