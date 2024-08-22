@@ -33,10 +33,10 @@ There are many techniques to accomplish the various tasks.  At the beginning of 
 We need the SDK API version to match what we are running on our Flipper Zero. The easiest way to accomplish this is to recursively clone the firmware we are running on the Flipper.  Many people choose to run a custom firmware instead of the official firmware.  This will also update our Flipper firmware, so you can follow this step to switch to a different firmware.
 
 ## Step 1: Open a command terminal.  
-  - In Kali, this is called `Terminal Emulator` 
+  - In Kali/Ubuntu, this is called `Terminal Emulator` 
   - In Windows, this is called `Command Prompt`.
 ## Step 2: Change into whatever directory you want to put the files.
-  - In Kali:
+  - In Kali/Ubuntu:
     - First time: `mkdir repo` to make a **repo** folder. 
     - Every time: `cd repo`
   - In Windows:
@@ -90,7 +90,7 @@ We need the SDK API version to match what we are running on our Flipper Zero. Th
 ## Step 5 (Optional): Install VS Code support
 
   The following command will update the `.vscode` folder so that it has all of the required files for VS Code.  If you have VS Code installed on your computer, I recommend doing this step, so that later if you choose to use VS Code you will already have the Flipper support files.
-  - Kali: `./fbt vscode_dist`
+  - Kali/Ubuntu: `./fbt vscode_dist`
   - Windows: `fbt vscode_dist`
 
 ## Step 6: Backup your files
