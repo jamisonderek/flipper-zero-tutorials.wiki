@@ -101,7 +101,7 @@ We need the SDK API version to match what we are running on our Flipper Zero. Th
 
 Make sure your Flipper Zero is not running any applications (press Back putting until you are at the desktop).  Make sure your Flipper Zero is connected to your computer.  Make sure qFlipper and the CLI is not connected.
 
-- Kali: `./fbt COMPACT=1 DEBUG=0 FORCE=1 flash_usb_full`
+- Kali/Ubuntu: `./fbt COMPACT=1 DEBUG=0 FORCE=1 flash_usb_full`
 - Windows: `fbt COMPACT=1 DEBUG=0 FORCE=1 flash_usb_full`
 
 Congratulations -- your Flipper is now running new firmware that you built!
@@ -147,7 +147,7 @@ Make sure your Flipper Zero is not running any applications (press Back putting 
 
 Your command terminal should be in the main firmware folder (the folder where the `fbt` file is).  In this next step we deploy and launch the application at the specified path.  In this example, `applications_user/caesarcipher` is where our application.fam file is located.  If you put your project in a different folder under applications_user, edit the command as needed.
 
-- Kali: `./fbt COMPACT=1 DEBUG=0 launch APPSRC=applications_user/caesarcipher`
+- Kali/Ubuntu: `./fbt COMPACT=1 DEBUG=0 launch APPSRC=applications_user/caesarcipher`
 - Windows: `fbt COMPACT=1 DEBUG=0 launch APPSRC=applications_user/caesarcipher`
 
 Congratulations -- your Flipper should now be running the application!  If you look at the `application.fam` file, you will see the `fap_category="Tools"` so it was installed on your Flipper under `Apps`, `Tools`.  The `name="Caesar Cipher"` so the displayed name is `Caesar Cipher`.
@@ -230,12 +230,12 @@ If it has been a while since you last did a [Clone and Deploy firmware](#clone--
 
 ### Step 1: Open a command terminal.  
 
-  - In Kali, this is called `Terminal Emulator` 
+  - In Kali/Ubuntu, this is called `Terminal Emulator` 
   - In Windows, this is called `Command Prompt`.
 
 ### Step 2: Change into whatever directory you want to put the files (this is the folder you created before).
 
-  - In Kali:
+  - In Kali/Ubuntu:
     - `cd repo`
   - In Windows:
     - `cd c:\repo`
@@ -281,7 +281,7 @@ If it has been a while since you last did a [Clone and Deploy firmware](#clone--
 
 Make sure your Flipper Zero is not running any applications (press Back putting until you are at the desktop).  Make sure your Flipper Zero is connected to your computer.  Make sure qFlipper and the CLI is not connected.
 
-- Kali: `./fbt COMPACT=1 DEBUG=0 FORCE=1 flash_usb_full`
+- Kali/Ubuntu: `./fbt COMPACT=1 DEBUG=0 FORCE=1 flash_usb_full`
 - Windows: `fbt COMPACT=1 DEBUG=0 FORCE=1 flash_usb_full`
 
 Congratulations -- your Flipper is now running new firmware that you built!
