@@ -1,4 +1,12 @@
-When you use certain Flipper Zero features, the code will end up calling `furi_hal_bus_enable` passing a bus to reserve.  On debug builds of the firmware there is a `furi_check` that makes sure no other code has already requested that bus.  If the resource is already in use, you will get a "Flipper crashed and was rebooted - furi_check failed" message (or the Flipper may appear frozen - waiting for debugger to attach - or until you press BACK+LEFT to reboot.)
+When you use certain Flipper Zero features, the code will end up calling `furi_hal_bus_enable` passing a bus to reserve.  On debug builds of the firmware there is a `furi_check` that makes sure no other code has already requested that bus.  If the resource is already in use, you will get a "Flipper crashed and was rebooted - furi_check failed" message if you are on a [Release] firmware (on a [Debug] firmware the Flipper may appear frozen - waiting for the debugger to attach - or until you press BACK+LEFT to reboot.)
+
+NOTE: furi_check can happen for MANY reasons, but one reason is that `furi_hal_bus_enable` got called on the same bus twice.  
+
+![furi_crash](https://github.com/user-attachments/assets/d1a19971-1e97-402a-b62e-6b3dd56bb01a)
+
+The best way to tell the cause of the crash, is to attach a debugger and reproduce the crash.  And then click on the second function in the call stack.
+
+![image](https://github.com/user-attachments/assets/330ef6fa-791e-49f4-8bbd-3be6a2d0156d)
 
 The `.\targets\f7\furi_hal\furi_hal_bus.h` file lists the various choices for FuriHalBus.  Below is a table of common resources that use common timers that you may be using in your code.
 
