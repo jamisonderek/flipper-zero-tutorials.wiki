@@ -82,6 +82,8 @@ The CC1101 supports 4 dB, 8 dB, 12 dB and 16 dB decision boundary.  This boundar
 ## RSSI
 The RSSI value is an estimate of the signal power level.  The rate at which the RSSI value is updated is based on the bandwidth and the filter length.  You can use RSSI to help the Flipper Zero only start recording data when the signal is at least a certain average strength.  This can be helpful if there are other devices far away broadcasting on the same frequency range as the device you are trying to record.
 
+RSSI Threshold of "-----" will result in any signal being considered valid. A value of "-85" will still pick up far away signals, while a value of "-65" will only pick up closer signals.  You will see the dotted line (floor) increase in the Read RAW screen as the value approaches -40 (at which point only really close signals will get detected). Typically the remote you are recording is nearby and you want to ignore interference from other devices that may be transmitting farther away, I find `-65` or `-60` to be a reasonable value when the remote is in the same room as the Flipper Zero (a few meters away at 433MHz using the internal antenna).  If you want to capture Walkie-talkie audio to play it back, then I threshold of `-----` is helpful, even though there may be some interference from other devices.
+
 ## AGC
 The CC1101 supports many settings for automatic gain control (AGC).  The primary registers used are [AGCCTRL2](https://www.ti.com/lit/ds/symlink/cc1101.pdf?#page=85), AGCCTRL1 and AGCCTRL0.  These values impact RSSI, Carrier Sense and other aspects.  
 
