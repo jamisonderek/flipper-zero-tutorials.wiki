@@ -677,7 +677,7 @@ Often the official firmware (OFW) will not have an encoder if the protocol is a 
 # APIs
 
 ## Radios
-The Flipper Zero has an internal CC110 sub-ghz radio.  The firmware now also supports attaching an external CC1101 radio to the SPI pins.  NOTE: Many of the external radios are tunes to a specific band, such as 433MHz. They will likely perform better than the Flipper Zero at that band, but worse than the Flipper Zero at the other bands.
+The Flipper Zero has an internal CC1101 Sub-GHz radio.  The firmware now also supports attaching an external CC1101 radio to the SPI pins.  NOTE: Many of the external radios are tunes to a specific band, such as 433MHz. They will likely perform better than the Flipper Zero at that band, but worse than the Flipper Zero at the other bands.
 
 Include these header files:
 ```c
@@ -826,6 +826,8 @@ Allocate the worker:
 Start the worker thread:
 ```c
     uint32_t frequency = 433920000;
+    subghz_devices_init();
+    const SubGhzDevice* device = subghz_devices_get_by_name(SUBGHZ_DEVICE_CC1101_INT_NAME);
     if(subghz_tx_rx_worker_start(subghz_txrx, device, frequency)) {
         subghz_tx_rx_worker_set_callback_have_read(
             demo_context->subghz_txrx, subghz_demo_worker_update_rx_event_callback, demo_context);
