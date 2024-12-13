@@ -728,6 +728,7 @@ Load the data into the ``FlipperFormat``:
 FlipperFormat* flipper_format = flipper_format_string_alloc();
 uint32_t bits = 24;
 uint32_t te = 390;
+uint32_t guard_time = 31;
 uint32_t repeat = 5;
 uint32_t key = 0x967AB4;
 uint8_t data[8] = {0};
@@ -738,6 +739,7 @@ flipper_format_insert_or_update_string_cstr(flipper_format, "Protocol", "Princet
 flipper_format_insert_or_update_uint32(flipper_format, "Bit", &bits, 1);
 flipper_format_insert_or_update_hex(flipper_format, "Key", data, COUNT_OF(data));
 flipper_format_insert_or_update_uint32(flipper_format, "TE", &te, 1);
+flipper_format_insert_or_update_uint32(flipper_format, "Guard_time", &guard_time, 1);
 flipper_format_insert_or_update_uint32(flipper_format, "Repeat", &repeat, 1);
 flipper_format_rewind(flipper_format);
 ```
