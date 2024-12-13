@@ -154,3 +154,69 @@ with open('gun.ir', 'w') as f:
                 f"data: 1600 {gun_id} {one_zero_pattern} {zeros} {team} {zeros} {weapon} {zeros} {checksum}\n"
         f.write(cmd_str)
 ```
+
+## Flipper APIs
+
+The Flipper Zero has APIs to send both known protocols (such as NEC or Samsung32) or RAW signal timings.
+
+### Sending a known protocol
+
+Include these header files:
+
+```c
+#include <infrared.h>
+#include <infrared/infrared_signal.h>
+```
+
+Determine the protocol you want to use for transmitting. In this example, we will be using a "Samsung32" with an address of 0x07 and a command of 0x0F (which is the Mute button). Replace `Samsung32` with your protocol. Replace the `0x07` and `0x0F` to match your address and command. The easiest way to determine the value is `Infrared`, `Learn New Remote`, then press the button on the remote.
+
+```c
+    InfraredMessage message;
+    message.protocol = infrared_get_protocol_by_name("Samsung32");
+    message.address = 0x07;
+    message.command = 0x0F;
+    message.repeat = false;
+    InfraredSignal* signal = infrared_signal_alloc();
+    infrared_signal_set_message(signal, &message);
+    if(infrared_signal_is_valid(signal)) {
+        infrared_signal_transmit(signal);
+    }
+    infrared_signal_free(signal);
+```
+
+### Sending a RAW signal
+
+Include these header files:
+
+```c
+#include <infrared.h>
+#include <infrared/infrared_signal.h>
+```
+
+Determine the raw timing. The easiest way to determine the value is `Infrared`, `Learn New Remote`, then press the button on the remote. You should see `# samples` then click the right button to Save, name the button (for example, **RAW_power**) and click Save. Click Edit, then choose `Rename Remote`, type in a name for the remote and click Save. In qFlipper open the File Manager tab, then navigate to `SD Card/infrared`. Right click on the IR file matching the name of the remote you created, and choose `Download`. Open the file in a text editor.
+
+```
+Filetype: IR signals file
+Version: 1
+#
+name: Raw_power
+type: raw
+frequency: 38000
+duty_cycle: 0.330000
+data: 2193 750 729 1421 777 1454 754 715 753 1478 751 719 728 715 753 716 773 1510 729 1501 728 1477 752 1505 755 1475 754 1477 721 749 751 772 696 102110 2246 748 720 1455 774 1430 747 723 746 1484 724 745 723 720 748 721 779 1477 752 1478 751 1480 749 1508 752 1478 751 1479 729 741 748 748 721 50743 2195 747 721 1454 775
+```
+
+Update the `frequency`, `duty_cycle` and the `data` below with the information from your file. Note: remember to add commas between data values!
+
+```c
+    InfraredSignal* signal = infrared_signal_alloc();
+    uint32_t frequency = 38000;
+    float duty_cycle = 0.33f;
+    uint32_t timings[] = {2193, 750, 729, 1421, 777, 1454, 754, 715, 753, 1478, 751, 719, 728, 715, 753, 716, 773, 1510, 729, 1501, 728, 1477, 752, 1505, 755, 1475, 754, 1477, 721, 749, 751, 772, 696, 102110, 2246, 748, 720, 1455, 774, 1430, 747, 723, 746, 1484, 724, 745, 723, 720, 748, 721, 779, 1477, 752, 1478, 751, 1480, 749, 1508, 752, 1478, 751, 1479, 729, 741, 748, 748, 721, 50743, 2195, 747, 721, 1454, 775};
+    size_t timings_size = COUNT_OF(timings);
+    infrared_signal_set_raw_signal(signal, timings, timings_size, frequency, duty_cycle);
+    if(infrared_signal_is_valid(signal)) {
+        infrared_signal_transmit(signal);
+    }
+    infrared_signal_free(signal);
+```
