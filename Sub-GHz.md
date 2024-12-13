@@ -702,8 +702,11 @@ The CC1101 supports asynchronous transfer mode, which uses a GPIO pin for transm
 
 Include these header files:
 ```c
+#include <devices/cc1101_int/cc1101_int_interconnect.h>
+#include <devices/devices.h>
+#include <flipper_format_i.h>
 #include <lib/subghz/transmitter.h>
-#include <lib/subghz/protocols/protocol_items.h>
+#include <subghz_protocol_registry.h>
 ```
 
 Determine the name of the protocol you want to use for transmitting.  You can find it by opening [./lib/subghz/protocols/protocol_items.c](https://github.com/flipperdevices/flipperzero-firmware/blob/dev/lib/subghz/protocols/protocol_items.c) in your firmware.  Go to the definition of the entry you want, for example ``subghz_protocol_princeton``.  There you will see a .name field getting set, for example ``.name = SUBGHZ_PROTOCOL_PRINCETON_NAME,``.  Go to the definition of the name, for example ``#define SUBGHZ_PROTOCOL_PRINCETON_NAME "Princeton"``.
@@ -747,6 +750,8 @@ Deserialize the FlipperFormat into your ``SubGhzTransmitter``.  For example, for
 
 Next do some initialization:
 ```c
+    subghz_devices_init();
+    const SubGhzDevice* device = subghz_devices_get_by_name(SUBGHZ_DEVICE_CC1101_INT_NAME);
     subghz_devices_begin(device);
     subghz_devices_reset(device);
 ```
