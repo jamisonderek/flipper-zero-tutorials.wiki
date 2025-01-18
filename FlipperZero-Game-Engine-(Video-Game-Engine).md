@@ -53,13 +53,14 @@ When you are done with the IMU, you should release the resource using `imu_free(
 ## Creating a game
 Create a submodule for the engine. See [Adding to your project](#adding-to-your-project) for commands.
 
+### Entry point
 The [engine\main.c](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/main.c) file defines an entry point of `game_app`. Your **application.fam** file should set the entry point using `entry_point="game_app",`. 
+
+### Game
+You application should `#include "engine/engine.h"`
 
 The [engine\engine.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/engine.h) declares `extern const Game game;` which will get executed by the game engine. You must define the `game` variable in your game, setting all of the properties.
 
-You application should `#include "engine/engine.h"`
-
-### Game
 The [engine\engine.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/engine.h) defines the `Game` structure as:
 ```c
 typedef struct {
@@ -71,6 +72,13 @@ typedef struct {
     size_t context_size;
 } Game;
 ```
+
+- `target_fps` : The number of frames per second to try to render. A value of **30** is probably a good starting point.
+- `show_fps` : Useful for debugging to see the actual frames per second. Typically set to **false**.
+- `always_backlight` : Set to **true** so the screen is always visible while playing the game.
+- `start` : Callback that should add the levels & allocate Imu* object
+- `stop` : Callback that should free Imu* object
+- `context_size` : Set to `sizeof(` your context structure `)`. The context will be allocated for you and passed to your `start` and `stop` methods.
 
 The Air Arkanoid game uses the following in their game.c file:
 ```c
@@ -105,8 +113,8 @@ const Game game = {
     .target_fps = 30, // Update screen 30 frames per second
     .show_fps = false, // Don't display the current frames per second
     .always_backlight = true, // Keep screen on so it is easy to see
-    .start = game_start, // Callback that should add the levels & allocate Ime* object
-    .stop = game_stop, // Callback that should free Ime* object
+    .start = game_start, // Callback that should add the levels & allocate Imu* object
+    .stop = game_stop, // Callback that should free Imu* object
     .context_size = sizeof(GameContext), // Context for storing Game related data.
 };
 ```
