@@ -76,8 +76,8 @@ typedef struct {
 - `target_fps` : The number of frames per second to try to render. A value of **30** is probably a good starting point.
 - `show_fps` : Useful for debugging to see the actual frames per second. Typically set to **false**.
 - `always_backlight` : Set to **true** so the screen is always visible while playing the game.
-- `start` : Callback that should add the levels & allocate Imu* object
-- `stop` : Callback that should free Imu* object
+- **`start`** : Callback that should add the levels & allocate Imu* object
+- **`stop`** : Callback that should free Imu* object
 - `context_size` : Set to `sizeof(` your context structure `)`. The context will be allocated for you and passed to your `start` and `stop` methods.
 
 The Air Arkanoid game uses the following in their game.c file:
