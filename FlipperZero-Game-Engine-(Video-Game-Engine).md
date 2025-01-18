@@ -49,3 +49,64 @@ float yaw = imu_yaw_get(img);
 ```
 
 When you are done with the IMU, you should release the resource using `imu_free(imu);`.
+
+## Creating a game
+Create a submodule for the engine. See [Adding to your project](#adding-to-your-project) for commands.
+
+The [engine\main.c](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/main.c) file defines an entry point of `game_app`. Your **application.fam** file should set the entry point using `entry_point="game_app",`. 
+
+The [engine\engine.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/engine.h) declares `extern const Game game;` which will get executed by the game engine. You must define the `game` variable in your game, setting all of the properties.
+
+You application should `#include "engine/engine.h"`
+
+### Game
+The [engine\engine.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/engine.h) defines the `Game` structure as:
+```c
+typedef struct {
+    float target_fps;
+    bool show_fps;
+    bool always_backlight;
+    void (*start)(GameManager* game_manager, void* context);
+    void (*stop)(void* context);
+    size_t context_size;
+} Game;
+```
+
+The Air Arkanoid game uses the following in their game.c file:
+```c
+void game_start(GameManager* game_manager, void* ctx);
+void game_stop(void* ctx);
+
+// The various levels that are created.
+typedef struct {
+    Level* menu;
+    Level* settings;
+    Level* game;
+    Level* message;
+} Levels;
+
+// Settings that are saved on SD card.
+typedef struct {
+    bool sound;
+    bool show_fps;
+} Settings;
+
+// Game (App) related data
+typedef struct {
+    Imu* imu; // VGM data
+    bool imu_present; // cache of imu_present(imu)
+    Levels levels; // All of the levels in the game
+    Settings settings; // Settings associated with game (like sound)
+    NotificationApp* app; // For sound/vibrate
+    GameManager* game_manager; // Used to set showing/hiding fps info
+} GameContext;
+
+const Game game = {
+    .target_fps = 30, // Update screen 30 frames per second
+    .show_fps = false, // Don't display the current frames per second
+    .always_backlight = true, // Keep screen on so it is easy to see
+    .start = game_start, // Callback that should add the levels & allocate Ime* object
+    .stop = game_stop, // Callback that should free Ime* object
+    .context_size = sizeof(GameContext), // Context for storing Game related data.
+};
+```
