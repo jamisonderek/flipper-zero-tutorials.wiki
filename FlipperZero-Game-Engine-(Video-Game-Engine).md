@@ -32,4 +32,20 @@ To add the submodule to your project, you typically run the following command in
   
 `git submodule add https://github.com/flipperdevices/flipperzero-game-engine.git engine`
 
-## 
+## IMU (Inertial Measurement Unit)
+If you have a Video Game Module (VGM) attached to your Flipper Zero you can access the orientation in your application.  You need all of the code under the [sensors](https://github.com/flipperdevices/flipperzero-game-engine/tree/dev/sensors) folder, but it has no other dependencies.
+
+Your application will need to [`#include "sensors/imu.h"`](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/sensors/imu.h)
+
+You can then call: `Imu* imu = imu_alloc();` to obtain an Imu* object. When you call this method, it will try to acquire the IMU connected to the VGM (using pins 2-7, plus power [3v3] and GND). If it detects the module, it will also do a calibration. For best results, you should have the device in the expected orientation and not moving during this time. 
+
+Calling `bool imu_present = imu_present(imu);` will return **true** if the IMU was present during the allocation call, otherwise it will return **false**. NOTE: If you are running custom firmware on the Video Game Module, it is possible that the onboard PI may be using the IMU and will be unavailable to the Flipper Zero.
+
+To get orientation data...
+```c
+float pitch = imu_pitch_get(imu);
+float roll = imu_roll_get(imu);
+float yaw = imu_yaw_get(img);
+```
+
+When you are done with the IMU, you should release the resource using `imu_free(imu);`.
