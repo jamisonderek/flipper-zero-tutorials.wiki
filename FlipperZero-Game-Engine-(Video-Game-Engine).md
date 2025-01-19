@@ -193,7 +193,7 @@ const LevelBehaviour level_menu = {
 ### EntityDescription
 When your application did `#include "engine/engine.h"` that also included the [engine/entity.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/entity.h) file.
 
-Your [level_alloc](#levelbehaviouralloc) or [level_start](levelbehaviourstart) callback add entity using the Level. It calls the following function to create a new Entity* object: `Entity* level_add_entity(Level* level, const EntityDescription* behaviour)` function.
+Your [level_alloc](#levelbehaviouralloc) or [level_start](#levelbehaviourstart) callback add entity using the Level. It calls the following function to create a new Entity* object: `Entity* level_add_entity(Level* level, const EntityDescription* behaviour)` function.
 
 The [engine\entity.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/entity.h) defines the `EntityDescription` structure as:
 ```c
