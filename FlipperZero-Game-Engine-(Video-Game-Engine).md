@@ -138,7 +138,7 @@ Your `game_end` will free the Imu* object and release the NotificationApp.
 ### LevelBehaviour
 When your application did `#include "engine/engine.h"` that also included the [engine/level.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/level.h) file.
 
-Your [game_start](#Game-start) callback add levels using the GameManager. It calls the following function to create a new Level* object: `Level* game_manager_add_level(GameManager* manager, const LevelBehavior* behaviour)` function.
+Your [game_start](#Gamestart) callback add levels using the GameManager. It calls the following function to create a new Level* object: `Level* game_manager_add_level(GameManager* manager, const LevelBehavior* behaviour)` function.
 
 The [engine\level.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/level.h) defines the `LevelBehaviour` structure as:
 ```c
