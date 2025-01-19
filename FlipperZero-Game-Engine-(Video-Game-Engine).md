@@ -284,3 +284,29 @@ A new API was added that gets the level an entity was added to. This API is fair
 #### game_manager_engine_get
 Most games shouldn't need direct access to the GamEngine. If you need direct access you can use `GameEngine* game_manager_engine_get(GameManager* manager);`
 
+### Level
+When your application did `#include "engine/engine.h"` that also included the [engine/level.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/level.h) file.
+
+You get a Level* object when you call [`Level* game_manager_add_level(GameManager* manager, const LevelBehaviour* behaviour);`](#gamemanageraddlevel), typically within your game_start callback.
+
+#### Level.level_add_entity
+You add an Entity to your level using the following API: `Entity* level_add_entity(Level* level, const EntityDescription* behaviour);`
+
+#### Level.level_remove_entity
+You remove an Entity from your level using the following API: `void level_remove_entity(Level* level, Entity* entity);`  You typically end up doing this during a collision, or when an object (like bonus coin) has been rendered past a certain duration.
+
+#### Level.level_clear
+You can remove ALL Entity objects from a level using the following API: `void level_clear(Level* level, LevelClearCallback callback, void* context); // void cb(Level* level, void* context);`. NOTE: in the past this API only took a single `Level* level` parameter.
+
+#### Level.level_context_get
+You can get the context object associated with this Level* object using the following API: `void* level_context_get(Level* level);`
+
+#### Level.level_send_event
+You can send events to all entities matching receiver_desc (or NULL for all entity object in the level) using the following API: `void level_send_event(Level* level, Entity* sender, const EntityDescription* receiver_desc, uint32_t type, EntityEventValue value);`
+
+#### Level.level_entity_count
+You can get the number of entities matching desc (or NULL for all entities) using the following API: `size_t level_entity_count(const Level* level, const EntityDescription* desc);`
+
+#### Level.level_entity_get
+A new API was added that lets you get a specific entity in a level: `Entity* level_entity_get(const Level* level, const EntityDescription* description, size_t index);`
+
