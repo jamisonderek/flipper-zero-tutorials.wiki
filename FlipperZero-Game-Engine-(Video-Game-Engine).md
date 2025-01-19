@@ -310,3 +310,37 @@ You can get the number of entities matching desc (or NULL for all entities) usin
 #### Level.level_entity_get
 A new API was added that lets you get a specific entity in a level: `Entity* level_entity_get(const Level* level, const EntityDescription* description, size_t index);`
 
+### Entity
+When your application did `#include "engine/engine.h"` that also included the [engine/entity.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/entity.h) file.
+
+You get an Entity* object when you call [`Entity* level_add_entity(Level* level, const EntityDescription* behaviour);`](#levelleveladdentity), typically within your [level_alloc](#levelbehaviouralloc) or [level_start](#levelbehaviourstart) callback.
+
+#### entity_context_get
+You can get the context object associated with this Entity* object using the following API: `void* entity_context_get(Entity* entity);`
+
+#### entity_pos_get
+You can get the current position of the Entity using the following API: `Vector entity_pos_get(Entity* entity);` The [Vector](#vector) structure is defined below.
+
+#### entity_pos_set
+You can set the position of the Entity using the following API: `void entity_pos_set(Entity* entity, Vector position);` The [Vector](#vector) structure is defined below.
+
+#### entity_collider_add_circle
+An entity can have one collider associated with it. You can add a circle collider using `void entity_collider_add_circle(Entity* entity, float radius);`. When two colliders intersect the [entity_collision](#entitydescriptioncollision) callback will be invoked.
+
+#### entity_collider_add_rect
+An entity can have one collider associated with it. You can add a rectangular collider using `void entity_collider_add_rect(Entity* entity, float width, float height);`. When two colliders intersect the [entity_collision](#entitydescriptioncollision) callback will be invoked.
+
+#### entity_collider_add_rect
+An entity can have one collider associated with it. To remove the existing collider call `void entity_collider_remove(Entity* entity);`
+
+#### entity_collider_offset_set
+The position of the entity is assumed to be the center. If your render is using a different offset, you can create an offset for your collider using `void entity_collider_offset_set(Entity* entity, Vector offset);`
+
+#### entity_collider_offset_get
+The position of the entity is assumed to be the center. If your render is using a different offset, you can create get the offset for your collider using `Vector entity_collider_offset_get(Entity* entity);`
+
+#### entity_send_event
+You can send an event to a specific Entity using `void entity_send_event(Entity* sender, Entity* receiver, GameManager* manager, uint32_t type, EntityEventValue value);`.  If you want to send to multiple Entities, see [Level.level_send_event](#levellevelsendevent) instead.
+
+#### entity_description_get
+You can get the EntityDescription that was used to create the Entity* object using the following API: `const EntityDescription* entity_description_get(Entity* entity);`. This can be helpful, in a collider where you want to see if an entity is of a particular type.
