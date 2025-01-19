@@ -123,8 +123,10 @@ Your `game_start` will allocate the Imu* (if you have motion), allocate Notifica
 
 Your `game_end` will free the Imu* object and release the NotificationApp.
 
-### Level
+### LevelBehaviour
 When your application did `#include "engine/engine.h"` that also included the [engine/level.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/level.h) file.
+
+Your `game_start` add levels using the `Level* game_manager_add_level(GameManager* manager, const LevelBehavior* behaviour)` function.
 
 The [engine\level.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/level.h) defines the `LevelBehaviour` structure as:
 ```c
