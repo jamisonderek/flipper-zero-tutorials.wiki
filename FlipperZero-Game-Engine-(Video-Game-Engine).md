@@ -344,3 +344,41 @@ You can send an event to a specific Entity using `void entity_send_event(Entity*
 
 #### entity_description_get
 You can get the EntityDescription that was used to create the Entity* object using the following API: `const EntityDescription* entity_description_get(Entity* entity);`. This can be helpful, in a collider where you want to see if an entity is of a particular type.
+
+### Vector
+When your application did `#include "engine/engine.h"` that also included the [engine/entity.h] file which included the [engine/vector.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/vector.h) file. The file defined functions for manipulation and also the Vector structure (with x and y being float values).
+```c
+typedef struct {
+    float x;
+    float y;
+} Vector;
+
+#define VECTOR_ZERO ((Vector){0, 0})
+```
+
+The Entity (and their collider) use a Vector to represent position.
+
+#### vector_add
+You can add two vectors using `Vector vector_add(Vector a, Vector b);`. For the second parameter you can also use `Vector vector_addf(Vector a, float b);` which adds b amount to both the x and y. In latest API there is also a `vector_add(a,b)` that supports float, int or Vector for the b param.
+
+#### vector_sub
+You can subtract two vectors using `Vector vector_sub(Vector a, Vector b);`. For the second parameter you can also use `Vector vector_subf(Vector a, float b);` which subtracts b amount from both the x and y. In latest API there is also a `vector_sub(a,b)` that supports float, int or Vector for the b param.
+
+#### vector_mul
+You can multiply two vectors using `Vector vector_mul(Vector a, Vector b);`. For the second parameter you can also use `Vector vector_mulf(Vector a, float b);` which multiplies b amount from both the x and y. In latest API there is also a `vector_mul(a,b)` that supports float, int or Vector for the b param.
+
+#### vector_div
+You can divide two vectors using `Vector vector_div(Vector a, Vector b);`. For the second parameter you can also use `Vector vector_divf(Vector a, float b);` which divides b amount from both the x and y. In latest API there is also a `vector_div(a,b)` that supports float, int or Vector for the b param.
+
+#### vector_lev
+In latest API you can get the length of the vector (sqrt(x^2+y^2)) using the following API: `float vector_length(Vector v);`
+
+#### vector_normalize
+In latest API you can normalize a vector so the distance is 1.0 (or 0) using `Vector vector_normalize(Vector v);`
+
+#### vector_dot
+In the latest API you can calculate a dot product (a.x*b.x + a.y*b.y) using `float vector_dot(Vector a, Vector b);`
+
+#### vector_rand
+In the latest API you can create a random vector (both x and y will be a value between 0 and 1.0) using `Vector vector_rand();`
+
