@@ -287,7 +287,7 @@ Most games shouldn't need direct access to the GamEngine. If you need direct acc
 ### Level
 When your application did `#include "engine/engine.h"` that also included the [engine/level.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/level.h) file.
 
-You get a Level* object when you call [`Level* game_manager_add_level(GameManager* manager, const LevelBehaviour* behaviour);`](#gamemanageraddlevel), typically within your game_start callback.
+You get a Level* object when you call [`Level* game_manager_add_level(GameManager* manager, const LevelBehaviour* behaviour);`](#game_manager_add_level), typically within your game_start callback.
 
 #### Level.level_add_entity
 You add an Entity to your level using the following API: `Entity* level_add_entity(Level* level, const EntityDescription* behaviour);`
@@ -313,7 +313,7 @@ A new API was added that lets you get a specific entity in a level: `Entity* lev
 ### Entity
 When your application did `#include "engine/engine.h"` that also included the [engine/entity.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/entity.h) file.
 
-You get an Entity* object when you call [`Entity* level_add_entity(Level* level, const EntityDescription* behaviour);`](#levelleveladdentity), typically within your [level_alloc](#levelbehaviouralloc) or [level_start](#levelbehaviourstart) callback.
+You get an Entity* object when you call [`Entity* level_add_entity(Level* level, const EntityDescription* behaviour);`](#levellevel_add_entity), typically within your [level_alloc](#levelbehaviouralloc) or [level_start](#levelbehaviourstart) callback.
 
 #### entity_context_get
 You can get the context object associated with this Entity* object using the following API: `void* entity_context_get(Entity* entity);`
@@ -340,7 +340,7 @@ The position of the entity is assumed to be the center. If your render is using 
 The position of the entity is assumed to be the center. If your render is using a different offset, you can create get the offset for your collider using `Vector entity_collider_offset_get(Entity* entity);`
 
 #### entity_send_event
-You can send an event to a specific Entity using `void entity_send_event(Entity* sender, Entity* receiver, GameManager* manager, uint32_t type, EntityEventValue value);`.  If you want to send to multiple Entities, see [Level.level_send_event](#levellevelsendevent) instead.
+You can send an event to a specific Entity using `void entity_send_event(Entity* sender, Entity* receiver, GameManager* manager, uint32_t type, EntityEventValue value);`.  If you want to send to multiple Entities, see [Level.level_send_event](#levellevel_send_event) instead.
 
 #### entity_description_get
 You can get the EntityDescription that was used to create the Entity* object using the following API: `const EntityDescription* entity_description_get(Entity* entity);`. This can be helpful, in a collider where you want to see if an entity is of a particular type.
