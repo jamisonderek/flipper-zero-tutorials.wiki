@@ -253,3 +253,34 @@ static const EntityDescription block_desc = {
     .context_size = sizeof(Block),
 };
 ```
+
+### GameManager
+When your application did `#include "engine/engine.h"` that also included the [engine/game_manager.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/game_manager.h) file.
+
+#### game_manager_add_level
+Your Game start callback will want to add levels to the game. You add a level using the following API: `Level* game_manager_add_level(GameManager* manager, const LevelBehaviour* behaviour);` NOTE: The first level that is added to the game is automatically started.
+
+#### game_manager_sprite_load
+Your Entity may decide to render an image, known as a Sprite. You typically create .PNG images and the build process converts the file into .FXBM image files. You can load a Sprite using the following API: `Sprite* game_manager_sprite_load(GameManager* manager, const char* path);` NOTE: If the path was already loaded, the cached image instance will be returned.
+
+#### game_manager_input_get
+Your Entity update code may want to get user input, to move the player object. You can get the InputState using the following API: `InputState game_manager_input_get(GameManager* manager);` The InputState has three properties: `pressed`, `held` and `released`. Possible flags are `GameKeyLeft`, `GameKeyRight`, `GameKeyUp`, `GameKeyDown`, `GameKeyOk` & `GameKeyBack`. `(input.held & GameKeyLeft)` and `(input.pressed & GameKeyBack)` are examples of using the InputState. 
+
+#### game_manager_current_level_get
+You can get the current level that is being rendered. The API is: `Level* game_manager_current_level_get(GameManager* manager);`
+
+#### game_manager_next_level_set
+To switch to a different level, use the following API: `void game_manager_next_level_set(GameManager* manager, Level* level);`
+
+#### game_manager_game_stop
+To exit the application, use the following API: `void game_manager_game_stop(GameManager* manager);`
+
+#### game_manager_show_fps_set
+When you configure the game variable, you set if the fps (frames per second) information should be displayed. If your application wants to dynamically enable displaying the information, you can use the following API: `void game_manager_show_fps_set(GameManager* manager, bool show_fps);`
+
+#### game_manager_entity_level_get
+A new API was added that gets the level an entity was added to. This API is fairly slow, so only use if you can't figure out a different way? `Level* game_manager_entity_level_get(GameManager* manager, Entity* entity);`
+
+#### game_manager_engine_get
+Most games shouldn't need direct access to the GamEngine. If you need direct access you can use `GameEngine* game_manager_engine_get(GameManager* manager);`
+
