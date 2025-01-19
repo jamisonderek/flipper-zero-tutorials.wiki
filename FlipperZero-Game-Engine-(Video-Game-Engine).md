@@ -73,13 +73,25 @@ typedef struct {
 } Game;
 ```
 
+#### Game.target_fps
 - `target_fps` : The number of frames per second to try to render. A value of **30** is probably a good starting point.
+
+#### Game.show_fps
 - `show_fps` : Useful for debugging to see the actual frames per second. Typically set to **false**.
+
+#### Game.always_backlight
 - `always_backlight` : Set to **true** so the screen is always visible while playing the game.
+
+#### Game.start
 - **`start`** : Callback that should add the levels & allocate Imu* object
+
+#### Game.stop
 - **`stop`** : Callback that should free Imu* object
+
+#### Game.context_size
 - `context_size` : Set to `sizeof(` your context structure `)`. The context will be allocated for you and passed to your `start` and `stop` methods.
 
+#### Game example
 The Air Arkanoid game uses the following in their game.c file:
 ```c
 void game_start(GameManager* game_manager, void* ctx);
@@ -126,7 +138,7 @@ Your `game_end` will free the Imu* object and release the NotificationApp.
 ### LevelBehaviour
 When your application did `#include "engine/engine.h"` that also included the [engine/level.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/level.h) file.
 
-Your `game_start` add levels using the `Level* game_manager_add_level(GameManager* manager, const LevelBehavior* behaviour)` function.
+Your [game_start](#Game-start) callback add levels using the GameManager. It calls the following function to create a new Level* object: `Level* game_manager_add_level(GameManager* manager, const LevelBehavior* behaviour)` function.
 
 The [engine\level.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/level.h) defines the `LevelBehaviour` structure as:
 ```c
@@ -139,8 +151,17 @@ typedef struct {
 } LevelBehaviour;
 ```
 
+#### LevelBehaviour.alloc
 - **`alloc`** : Callback to allocate the level. Invoked when a level is added to the game manager (at game_start). Often Entity objects are added to the level in the `alloc` function, but sometimes they are added in the `start` function instead.
+
+#### LevelBehaviour.free
 - **`free`** : Callback to free level. Invoked when game manager is shutting down.
+
+#### LevelBehaviour.start
 - **`start`** : Callback when a level is started. Invoked when a level is switched to (or the first level added to the game manager). Usually, entity objects have their position set; but some games will also spawn (create) new entity objects in this function.
+
+#### LevelBehaviour.stop
 - **`stop`** : Callback when a level is ended. Invoked when a level is switched away (or game manager is stopping). For games that spawn entity in the `start` function, the `stop` function often calls `level_clear` to remove all Entity objects.
+
+#### LevelBehaviour.context_size
 - `context_size` : Set to `sizeof(` your context structure `)`. The context will be allocated for you and passed to your methods.
