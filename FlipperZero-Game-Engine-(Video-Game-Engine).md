@@ -118,3 +118,27 @@ const Game game = {
     .context_size = sizeof(GameContext), // Context for storing Game related data.
 };
 ```
+
+Your `game_start` will allocate the Imu* (if you have motion), allocate NotificationApp* (if you have sound) and will use the GameManager to add levels. If you have game settings on the SD card, it should also load and apply those settings.
+
+Your `game_end` will free the Imu* object and release the NotificationApp.
+
+### Level
+When your application did `#include "engine/engine.h"` that also included the [engine/level.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/level.h) file.
+
+The [engine\level.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/level.h) defines the `LevelBehaviour` structure as:
+```c
+typedef struct {
+    void (*alloc)(Level* level, GameManager* manager, void* context);
+    void (*free)(Level* level, GameManager* manager, void* context);
+    void (*start)(Level* level, GameManager* manager, void* context);
+    void (*stop)(Level* level, GameManager* manager, void* context);
+    size_t context_size;
+} LevelBehaviour;
+```
+
+- **`alloc`** : Callback to allocate the level. Invoked when a level is added to the game manager (at game_start). Often Entity objects are added to the level in the `alloc` function, but sometimes they are added in the `start` function instead.
+- **`free`** : Callback to free level. Invoked when game manager is shutting down.
+- **`start`** : Callback when a level is started. Invoked when a level is switched to (or the first level added to the game manager). Usually, entity objects have their position set; but some games will also spawn (create) new entity objects in this function.
+- **`stop`** : Callback when a level is ended. Invoked when a level is switched away (or game manager is stopping). For games that spawn entity in the `start` function, the `stop` function often calls `level_clear` to remove all Entity objects.
+- `context_size` : Set to `sizeof(` your context structure `)`. The context will be allocated for you and passed to your methods.
