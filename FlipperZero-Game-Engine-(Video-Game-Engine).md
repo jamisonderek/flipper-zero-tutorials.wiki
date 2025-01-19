@@ -165,3 +165,29 @@ typedef struct {
 
 #### LevelBehaviour.context_size
 - `context_size` : Set to `sizeof(` your context structure `)`. The context will be allocated for you and passed to your methods.
+
+#### LevelBehaviour example
+The Air Arkanoid game uses the following in their [levels/level_game.c](https://github.com/flipperdevices/flipperzero-good-faps/blob/dev/air_arkanoid/levels/level_game.c) file:
+```c
+const LevelBehaviour level_game = {
+    .alloc = NULL,
+    .free = NULL,
+    .start = level_game_start,
+    .stop = level_game_stop,
+    .context_size = 0,
+};
+```
+All of the Entity objects are created in level_game_start. The level is cleared in level_game_stop. This is probably because many of the Entity objects are removed as the game is played.
+
+However, in the [levels/level_menu.c](https://github.com/flipperdevices/flipperzero-good-faps/blob/dev/air_arkanoid/levels/level_menu.c) file:
+```c
+const LevelBehaviour level_menu = {
+    .alloc = level_menu_alloc,
+    .free = NULL,
+    .start = level_menu_start,
+    .stop = NULL,
+    .context_size = sizeof(LevelMenuContext),
+};
+```
+The Entity objects are created in level_menu_alloc. The position of the Entity objects are reset in level_menu_start. In the menu, none of the entity are ever destroyed, they are just animated.
+
