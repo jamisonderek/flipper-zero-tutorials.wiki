@@ -177,9 +177,9 @@ const LevelBehaviour level_game = {
     .context_size = 0,
 };
 ```
-All of the Entity objects are created in level_game_start. The level is cleared in level_game_stop. This is probably because many of the Entity objects are removed as the game is played.
+In the above example (`level_game`), all of the Entity objects are created in level_game_start. The level is cleared in level_game_stop. This is probably because many of the Entity objects are removed as the game is played.
 
-However, in the [levels/level_menu.c](https://github.com/flipperdevices/flipperzero-good-faps/blob/dev/air_arkanoid/levels/level_menu.c) file:
+However, in the [levels/level_menu.c](https://github.com/flipperdevices/flipperzero-good-faps/blob/dev/air_arkanoid/levels/level_menu.c) file the Entity objects are created in level_menu_alloc. The position of the Entity objects are reset in level_menu_start. In the menu, none of the entity are ever destroyed, they are just animated.
 ```c
 const LevelBehaviour level_menu = {
     .alloc = level_menu_alloc,
@@ -189,5 +189,67 @@ const LevelBehaviour level_menu = {
     .context_size = sizeof(LevelMenuContext),
 };
 ```
-The Entity objects are created in level_menu_alloc. The position of the Entity objects are reset in level_menu_start. In the menu, none of the entity are ever destroyed, they are just animated.
 
+### EntityDescription
+When your application did `#include "engine/engine.h"` that also included the [engine/entity.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/entity.h) file.
+
+Your [level_alloc](#levelbehaviouralloc) or [level_start](levelbehaviourstart) callback add entity using the Level. It calls the following function to create a new Entity* object: `Entity* level_add_entity(Level* level, const EntityDescription* behaviour)` function.
+
+The [engine\entity.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/entity.h) defines the `EntityDescription` structure as:
+```c
+typedef struct {
+    void (*start)(Entity* self, GameManager* manager, void* context);
+    void (*stop)(Entity* self, GameManager* manager, void* context);
+    void (*update)(Entity* self, GameManager* manager, void* context);
+    void (*render)(Entity* self, GameManager* manager, Canvas* canvas, void* context);
+    void (*collision)(Entity* self, Entity* other, GameManager* manager, void* context);
+    void (*event)(Entity* self, GameManager* manager, EntityEvent event, void* context);
+    size_t context_size;
+} EntityDescription;
+```
+
+#### EntityDescription.start
+- **`start`** : Callback when an entity is added to a level.
+
+#### EntityDescription.stop
+- **`stop`** : Callback when an entity is removed from a level (or game switches level).
+
+#### EntityDescription.update
+- **`update`** : Callback for an entity to update its position or state. Often this will use Imu* or GameInput* for a player entity.
+
+#### EntityDescription.render
+- **`render`** : Callback for an entity to render on the canvas. NOTE: This function will typically still be called one additional time after the stop function is invoked!
+
+#### EntityDescription.collision
+- **`collision`** : Callback when this entity collider intersects another entity collider. Collision often adjusts the position and may remove one of the objects from the level.
+
+#### EntityDescription.event
+- **`event`** : Callback when a custom event matches this entity description.
+
+#### EntityDescription example
+The Air Arkanoid game uses the following in their [levels/level_game.c](https://github.com/flipperdevices/flipperzero-good-faps/blob/dev/air_arkanoid/levels/level_game.c) file:
+```c
+static const EntityDescription ball_desc = {
+    .start = ball_start,
+    .stop = NULL,
+    .update = ball_update,
+    .render = ball_render,
+    .collision = NULL,
+    .event = NULL,
+    .context_size = sizeof(Ball),
+};
+```
+In the above example (ball_desc), the ball_start adds a collider to the ball entity. The update changes the position of the ball entity, sending a custom event to the paddle entity if the ball is off-screen. The render draws the ball on the canvas. The collision callback is not used on the ball entity (when it collides with the paddle or block entity, those callbacks handle the interaction.)
+
+The block_desc below uses the callbacks slightly differently. When the block_desc is created, it's position is set, and a rectangular collider is added to the entity; so the start callback is NULL. The block doesn't move, so the update is also NULL. The render draws the block on the canvas. The collision callback checks if the other object is a ball, and if so, it adjusts the ball speed vector, removes the block entity from the level, plays a sound, and if there are 0 blocks remaining it switches the level to a "You win!" message level.
+```c
+static const EntityDescription block_desc = {
+    .start = NULL,
+    .stop = NULL,
+    .update = NULL,
+    .render = block_render,
+    .collision = block_collision,
+    .event = NULL,
+    .context_size = sizeof(Block),
+};
+```
