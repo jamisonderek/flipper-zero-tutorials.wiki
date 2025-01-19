@@ -8,11 +8,11 @@ The engine is located at [https://github.com/flipperdevices/flipperzero-game-eng
 The game engine contains two main parts:
 - Game engine for playing games
   - [`Game`](#game) has a bunch of `Level`* objects; described by [`LevelBehaviour`](#levelbehaviour)
-  - `Level` has a bunch of `Entity`* objects (e.g. player, ball, coin, wall, etc. entity); described by `EntityDescription` 
-  - `Entity` can have a rectangular or circular collider
-  - `Sprite` (.png transformed to .fxbm image) can be loaded and rendered to Canvas
-  - `Vector` (x & y position) and APIs for manipulating the vector
-  - `GameManager` for getting `InputState`, switching `Level`, loading `Sprite` objects, showing frames-per-second, overall game context, etc.
+  - [`Level`](#level) has a bunch of `Entity`* objects (e.g. player, ball, coin, wall, etc. entity); described by [`EntityDescription`](#entitydescription)
+  - [`Entity`](#entity) can have a [rectangular](#entity_collider_add_rect) or [circular](#entity_collider_add_circle) collider
+  - [`Sprite`](#sprite) (.png transformed to .fxbm image) can be loaded and rendered to Canvas
+  - [`Vector`](#vector) (x & y position) and APIs for manipulating the vector
+  - [`GameManager`](#gamemanager) for getting `InputState`, switching `Level`, loading `Sprite` objects, showing frames-per-second, overall game context, etc.
 - Sensor library for accessing the [Video Game Module](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/Video-Game-Module)
   - Pitch : Assuming screen facing up & IR port facing left, then pitch is the tilt Left(+) / Right(-)
   - Roll : Assuming screen facing up & IR port facing left, then roll is the GPIO ports Down(+) / GPIO ports Up(-) 
@@ -330,7 +330,7 @@ An entity can have one collider associated with it. You can add a circle collide
 #### entity_collider_add_rect
 An entity can have one collider associated with it. You can add a rectangular collider using `void entity_collider_add_rect(Entity* entity, float width, float height);`. When two colliders intersect the [entity_collision](#entitydescriptioncollision) callback will be invoked.
 
-#### entity_collider_add_rect
+#### entity_collider_remove
 An entity can have one collider associated with it. To remove the existing collider call `void entity_collider_remove(Entity* entity);`
 
 #### entity_collider_offset_set
