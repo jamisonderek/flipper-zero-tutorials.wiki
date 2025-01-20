@@ -382,3 +382,40 @@ In the latest API you can calculate a dot product (a.x*b.x + a.y*b.y) using `flo
 #### vector_rand
 In the latest API you can create a random vector (both x and y will be a value between 0 and 1.0) using `Vector vector_rand();`
 
+### Sprite
+When your application did `#include "engine/engine.h"` that also included the [engine/game_manager.h] file which included the [engine/sprite.h](https://github.com/flipperdevices/flipperzero-game-engine/blob/dev/sprite.h) file.
+
+Sprites are typically .png files that are converted into an .fxbm image. Your **application.fam** file should have the following commands, which will convert the .png files in the **sprites** folder into the .fxbm files in the **assets/sprites** folder:
+```
+    fap_extbuild=(
+        ExtFile(
+            path="${FAP_SRC_DIR}/assets",
+            command="${PYTHON3} ${FAP_SRC_DIR}/engine/scripts/sprite_builder.py ${FAP_SRC_DIR.abspath}/sprites ${TARGET.abspath}/sprites",
+        ),
+    ),
+```
+
+To load a sprite, you use the [`Sprite* game_manager_sprite_load(GameManager* manager, const char* path);`](#game-manager-sprite-load) function. The path is just the name of the sprite, such as **"logo_air.xfbm"**. The path will automatically search in the assets/sprites folder. Using the GameManager function means that it will manage the asset, so you do not need to use `Sprite* sprite_alloc(const char* path);` or `void sprite_free(Sprite* sprite);`. The GameManager also does caching of the image, so calling `game_manager_sprite_load` is fairly lightweight (strcmp thru a single link list of loaded Sprite* objects).
+
+#### sprite_get_width
+You can get the width of a sprite using `size_t sprite_get_width(Sprite* sprite);` This returns a property that was populated when the Sprite was loaded.
+
+#### sprite_get_height
+You can get the height of a sprite using `size_t sprite_get_height(Sprite* sprite);` This returns a property that was populated when the Sprite was loaded.
+
+#### canvas_draw_sprite
+You can draw a sprite on a Canvas* using `void canvas_draw_sprite(Canvas* canvas, Sprite* sprite, int32_t x, int32_t y);`. The x and y are left and top coordinates of the Sprite image. 
+
+A Sprite is usually used with an Entity, which has its position as a Vector in the center of the image. In that case, something like the following is fairly common to recenter the Sprite:
+```c
+static void my_entity_render(Entity* entity, GameManager* manager, Canvas* canvas, void* context) {
+    UNUSED(manager);
+    MyContext* my_context = context; // Replace MyContext with your Entity context type (having a "Sprite* sprite" property).
+    if (my_context->sprite) {
+        Vector pos = entity_pos_get(entity); // Get position of entity.
+        Vector size = (Vector){sprite_get_width(my_context->sprite), sprite_get_height(my_context->sprite)}; // Width & height of sprite
+        pos = vector_sub(pos, vector_divf(size, 2.0f)); // Divide size in half to find center point, then subtract from the entity position
+        canvas_draw_sprite(canvas, my_context->sprite, pos.x, pos.y); // Render the sprite
+    }
+}
+```
