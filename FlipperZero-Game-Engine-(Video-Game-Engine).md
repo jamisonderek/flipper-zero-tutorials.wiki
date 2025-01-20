@@ -419,3 +419,39 @@ static void my_entity_render(Entity* entity, GameManager* manager, Canvas* canva
     }
 }
 ```
+
+## Sequence
+
+### Starting game
+**game_start** - Adds all levels to the game (each `game_manager_add_level` function call will invoke **level_alloc**). NOTE: The first call to `game_manager_add_level` will also invoke **level_start**.
+**level_alloc** - Adds all entity to the level (each `level_add_entity` function call will invoke **entity_start**). NOTE: Some games add entity in **level_start** instead.
+**entity_start** - Sets the context for the entity and sets the entity position. It also typically adds a collider (either rectangle or circle).
+**level_start** - Resets the entity position. In some games, this function will call `level_add_entity` which invokes **entity_start**.
+
+### Playing game
+**entity_update** - Sets new position of Entity. This may use IMU or game manager input to get the new position. Some items (like a ball) may just change position based on some preset vector.
+**entity_collision** - Handles when two object collide. May change context, play sound, vibrate, blink, etc. Can remove entity, check remaining level entity count, or change level (e.g. transition to game over/won screen)
+**entity_event** - Handles custom event that was sent to the entity (either directly or from the Level).
+**entity_render** - Renders the Entity on the canvas. This may use a Sprite.
+
+### Level remove entity
+Entities are typically removed when:
+- collision
+- only supposed to spawn for x seconds (bonus coin)
+- switching levels
+
+**entity_stop** - Called when an Entity is removed from the level. You can release resources the Entity created (see **entity_render** below).
+**entity_render** - This will typically get called one more time after the **entity_stop** was invoked, so if resources are released, your render needs to detect and not render.
+
+### Switching Levels
+**entity_stop** - Called on each entity in the previous level. Release any resources used in start.
+**level_stop** - Called on previous level. Release any resources used in start.
+**level_start** - Reset entity positions, or spawn new entities.
+**entity_start** - called if level_start allocated an Entity. Set context for entity & set entity position. Add entity collider.
+
+### Exiting Game
+**level_stop** - Release any resources used in start.
+**level_free** - Release any resource used in alloc.
+**entity_stop** - Release any resources used in start.
+**game_stop** - Release any resource used in start.
+
