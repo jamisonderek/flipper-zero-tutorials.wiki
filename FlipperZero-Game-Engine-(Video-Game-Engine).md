@@ -18,6 +18,8 @@ The game engine contains two main parts:
   - Roll : Assuming screen facing up & IR port facing left, then roll is the GPIO ports Down(+) / GPIO ports Up(-) 
   - Yaw : Assuming screen facing up & IR port facing left, then yaw is Counter-Clockwise(+) / Clockwise(-)
 
+I created the following YouTube video [https://youtu.be/qw7OX-aREHo](https://youtu.be/qw7OX-aREHo) about the Flipper Zero Game Engine.
+
 ## Existing Games
 The game engine was used by the [Air Arkanoid](https://lab.flipper.net/apps/air_arkanoid) game.
 
