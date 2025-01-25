@@ -13,6 +13,7 @@ Feel free to contribute content to the Wiki.  If you'd like to support my work, 
 ## Wiki Contributors
 - [Derek Jamison](https://github.com/jamisonderek) - Discord: codeallnight
 - [br0ziliy](https://github.com/br0ziliy)
+- [Dmitry422](https://github.com/Dmitry422)
 
 ## Additional Resources
 - 
