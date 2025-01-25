@@ -179,7 +179,7 @@ You can enable the +5 volt GPIO pin.  Typically +5 volts is only supplied when t
 Enable this setting will make your save files have a timestamp by default.
 
 ### Counter increment
-Choose how file names are incremented.
+Usually its settings for rolling codes - value for increment next rolling code key.
 
 ### Debug pin
 Enable a pin to mirror the CC1101 raw data.  Note: This pin will have the signal data even when the signal has not met the RSSI threshold value.
