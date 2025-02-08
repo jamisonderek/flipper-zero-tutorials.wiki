@@ -1,14 +1,8 @@
-# JavaScript - RogueMaster
-## Overview
-The latest version of firmware now supports running JavaScript applications, using [mjs](https://github.com/cesanta/mjs). This version of JavaScript has some [restrictions](https://github.com/cesanta/mjs?tab=readme-ov-file#restrictions). Scripts are typically saved to the `SD Card/apps/Scripts` folder. You launch JS files by starting at the Main Menu on the Flipper Zero and selecting `Apps`/`Scripts`/_name_.js file. 
+# Overview
+Feb 8, 2025 - RogueMaster does not currently have support for **event_loop** & therefore most of the new JavaScript files (_anything written after October 15, 2024_) will not run on RogueMaster firmware.
 
-This page is comparing the `dev` branch of the various firmware, since that is where the updates are happening.  If you are on a `release` branch, some of the features listed here may not yet have been ported over to your firmware.
-
-Just like JavaScript in the browser, Flipper JS has different levels of support depending on which firmware you are running on.  😭  The implemented modules vary by firmware, so check your firmware's applications/system/js_app/modules folder to see what features are supported.
-
-## Capabilities
-### Supported
-It depends on your firmware, but this is the current list of capabilities that JavaScript on the Flipper supports: (as of 6/22/2024)
+# Capabilities
+Feb 8, 2025 - RogueMaster is running the old (Oct 13, 2024) version of JavaScript. **Newer script will not run!**
 - BadUSB keyboard support, including different keyboard layouts.
 - BLE Beacon support.
 - Read and write to files on the Flipper.
@@ -31,55 +25,25 @@ It depends on your firmware, but this is the current list of capabilities that J
 - Get the name of the Flipper.
 - Conditional logic, Loops, Number to String, String to Number.
 
-### Not supported
-Here are some examples of features JavaScript on the Flipper cannot currently do.  In some cases, it may be possible to extend the firmware with additional support or to write an FFI (Foreign Function Interface) code that provides access to the needed APIs.  If you have ideas of features you would like supported, please [reach out on my Discord server](https://discord.gg/k7WX7Be3Vy).
-- Play tones or vibrate
-- Advanced protocols (SPI, I2C, etc.)
-- Read/Capture Sub-GHz signal (JavaScript can send Sub-GHz)
-- Anything with RFID signals
-- Anything NFC signals
-- Anything with IR signals
-- Anything with iButton signals
-- Anything with U2F
-- Render advanced UI screens
-- d-pad input callbacks
-- Precision timer
-- Callbacks
+# Globals
+As of Feb 8, 2025 the supported globals are as follows:
 
-## Common Script Usage
-The most common JavaScript pattern seems to be:
-- Use badusb to connect the keyboard to computer
-- Press `Windows`+`R` and type powershell
-- Runs the following badusb script (which starts executing after the entire script is entered): 
-  - tell user to close window when window closes
-  - sleep 10 seconds
-  - find "Flipper Mass Storage" drive
-  - run commands (sometimes from USB drive, sometimes locally)
-  - copy output to USB drive
-  - delete MRU and history
-  - close window
-- Attach USB drive
-- Wait for USB drive to be ejected
-- Stop USB drive
+|Feature|Description|
+|-|-|
+|[console](#globals-console)|Console object for logging|
+|[delay](#globals-delay)|Waits num milliseconds|
+|[ffi_address](#globals-ffi-address)|Foreign Function Interface (FFI) address|
+|[parse_int](#globals-parse-int)|String to number|not implemented|
+|[print](#globals-print)|Print message on screen and logs|
+|[require](#globals-require)|Import module|
+|[to_string](#globals-to-string)|Number to string|
+|[to_hex_string](#globals-to-hex-string)|Number to hex string|
+|[to_lower_case](#globals-to-lower-case)|Convert string to lowercase|
+|[to_upper_case](#globals-to-upper-case)|Convert string to uppercase|
+|[__filepath](#globals-filepath)|Path of script|not implemented|
+|[__dirpath](#globals-dirpath)|Path of script directory|
 
-## Globals
-As of 7/21/2024 the supported modules are as follows:
-|Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
-|-|-|-|-|-|-|-|
-|[console](#globals-console)|Console object for logging||||||
-|[delay](#globals-delay)|Waits num milliseconds||||||
-|[ffi_address](#globals-ffi-address)|Foreign Function Interface (FFI) address||||||
-|[parse_int](#globals-parse-int)|String to number|not implemented|||||
-|[print](#globals-print)|Print message on screen and logs||||||
-|[require](#globals-require)|Import module||||||
-|[to_string](#globals-to-string)|Number to string||||||
-|[to_hex_string](#globals-to-hex-string)|Number to hex string||||||
-|[to_lower_case](#globals-to-lower-case)|Convert string to lowercase|not implemented|||||
-|[to_upper_case](#globals-to-upper-case)|Convert string to uppercase|not implemented|||||
-|[__filepath](#globals-filepath)|Path of script|not implemented|||||
-|[__dirpath](#globals-dirpath)|Path of script directory|not implemented|||||
-
-### globals-console
+## globals-console
 The `console` object exposes 4 levels of debugging that will get logged to the serial debugger.  Each parameter passed will be converted to a string and then concatenated with a space being added between displayed values.
 
 ```js
@@ -89,17 +53,17 @@ console.log("info", 4.2); // Info
 console.debug("debug", 1); // Debug only
 ```
 
-### globals-delay
+## globals-delay
 The `delay` function delays for the specified number of milliseconds before continuing to the next statement.
 
 ```js
 delay(100); // wait 100 milliseconds
 ```
 
-### globals-ffi-address
+## globals-ffi-address
 The `ffi_address` function converts a method signature into an address?  No examples use this method directly.
 
-### globals-parse-int
+## globals-parse-int
 The `parse_int` function converts a string into number.
 
 ```js
@@ -107,7 +71,7 @@ let str = "42";
 let num = parse_int(str); // num will be a number with a value of 42
 ```
 
-### globals-print
+## globals-print
 The `print` function displays text on the screen and also in the logs.
 
 The function allows passing multiple parameters of various types.
@@ -119,7 +83,7 @@ let answer=true;
 print("got",answer);
 ```
 
-### globals-require
+## globals-require
 The `require` function loads a module.  If the module is unknown it will throw an error.
 
 The parameter is the name of the module.
@@ -128,7 +92,7 @@ The parameter is the name of the module.
 let badusb = require("badusb");
 ```
 
-### globals-to-string
+## globals-to-string
 The `to_string` function will convert a number into a string.
 
 The parameter is a number.
@@ -138,7 +102,7 @@ let num = 42;
 let str = to_string(num); // str is the string "42".
 ```
 
-### globals-to-hex-string
+## globals-to-hex-string
 The `to_hex_string` function will convert a number into a hex string.
 
 The parameter is a number.
@@ -148,7 +112,7 @@ let num = 1337;
 let str = to_hex_string(num); // str is the string "539" (because 1337 decimal is 0x539).
 ```
 
-### globals-to-lower-case
+## globals-to-lower-case
 The `to_lower_case` function converts a string to lowercase.
 
 The parameter is the string to convert.
@@ -158,7 +122,7 @@ let str = "Hello World";
 print(to_lower_case(str)); // prints: hello world
 ```
 
-### globals-to-upper-case
+## globals-to-upper-case
 The `to_upper_case` function converts a string to uppercase.
 
 The parameter is the string to convert.
@@ -168,14 +132,14 @@ let str = "Hello World";
 print(to_upper_case(str)); // prints: HELLO WORLD
 ```
 
-### globals-filepath
+## globals-filepath
 The `__filepath` is the path to the JS file that is being run.
 
 ```js
 print("This JS file is",__filepath);
 ```
 
-### globals-dirpath
+## globals-dirpath
 The `__dirpath` is the folder where the JS file is being run from.
 
 ```js
@@ -183,8 +147,8 @@ let otherFile = __dirpath + "/demo.img"; // path to another file in the same fol
 print(otherFile);
 ```
 
-## MJS Internals
-There are some other concepts that are part of the MJS library, which all firmware seem to include without editing?
+# MJS Internals
+Here is some example code that demonstrates features that are part of the MJS library...
 
 ```
 // There is a global called 'global'.
@@ -264,27 +228,26 @@ die("Crashing"); // Exits with error message.
 // What about: ffi_cb_free, mkstr, getMJS, s2o
 ```
 
-## Supported Modules
-As of 7/21/2024 the supported modules are as follows:
-|Feature|Description|OFW (Official)|Momentum|Unleashed|RogueMaster|Xtreme|
-|-|-|-|-|-|-|-|
-|[badusb](#badusb)|Send keystrokes as hid|missing: [quit](#badusb-quit), [altPrint](#badusb-alt-print), [altPrintln](#badusb-alt-println), [num0-num9](#badusb-keys)||||missing: layout_path parameter in [setup](#badusb-setup)|
-|[blebeacon](#blebeacon)|Send BLE events|not implemented|||||
-|[dialog](#dialog)|Show dialog, select File|missing: [pickFile](#dialog-pick-file)|||||
-|[flipper](#flipper)|Device info||||||
-|[gpio](#gpio)|Input/Output hardware pins|not implemented||||missing readAnalog, startAnalog, stopAnalog|
-|[keyboard](#keyboard)|Text and Byte input|not implemented||missing feature: add_illegal_symbols|missing feature: add_illegal_symbols|missing feature: add_illegal_symbols|
-|[math](#math)|Math functions||||||
-|[notification](#notification)|LED sequences||||||
-|[serial](#serial)|Serial port|missing: end, readAny|||||
-|[storage](#storage)|Flipper SD Card files|not implemented||not implemented||missing: [append](#storage-append), [copy](#storage-copy), [move](#storage-move), [mkdir](#storage-mkdir)|
-|[subghz](#subghz)|Sub-GHz Radio|not implemented||||missing: end. [transmitFile](#subghz-transmit-file) has no `repeat`|
-|[submenu](#submenu)|Submenu||||||
-|[textbox](#textbox)|Textbox|||||emptyText instead of clearText|
-|[usbdisk](#usbdisk)|USB disk images|not implemented|||||
-|[vgm](#vgm)|Video Game Module sensor|not implemented||||not implemented|
-|[widget](#widget)|UI drawing|not implemented||missing: [addIcon](#widget-add-icon)|missing: [addIcon](#widget-add-icon)|missing: [addIcon](#widget-add-icon)|
-
+# Supported Modules
+As of Feb 8, 2025 the supported modules are as follows:
+|Feature|Description|
+|-|-|
+|[badusb](#badusb)|Send keystrokes as hid|
+|[blebeacon](#blebeacon)|Send BLE events|
+|[dialog](#dialog)|Show dialog, select File|
+|[flipper](#flipper)|Device info|
+|[gpio](#gpio)|Input/Output hardware pins|
+|[keyboard](#keyboard)|Text and Byte input (no support for illegalsymbols)|
+|[math](#math)|Math functions|
+|[notification](#notification)|LED sequences|
+|[serial](#serial)|Serial port|
+|[storage](#storage)|Flipper SD Card files|
+|[subghz](#subghz)|Sub-GHz Radio|not implemented|
+|[submenu](#submenu)|Submenu|
+|[textbox](#textbox)|Textbox|
+|[usbdisk](#usbdisk)|USB disk images|
+|[vgm](#vgm)|Video Game Module sensor|
+|[widget](#widget)|UI drawing (no [addIcon](#widget-add-icon))|
 
 ## badusb
 ```js
@@ -564,6 +527,7 @@ flipper is used to access information about the Flipper Zero device.
 - [`getModel`](#flipper-get-model)`() : string`
 - [`getName`](#flipper-get-name)`() : string`
 - [`getBatteryCharge`](#flipper-get-battery-charge)`() : number`
+- [`firmwareVendor`](#flipper-firmware-vendor)` : string`
 
 ### flipper-get-model
 The `getModel` function will return the model of the device (like "flipper Zero")
@@ -587,6 +551,16 @@ The `getBatteryCharge` function will return the current battery level of this Fl
 ```js
 let result = flipper.getBatteryCharge();
 print("Battery:"+result); // prints "Battery: 98"
+```
+
+### flipper-firmware-vendor
+The `firmwareVendor` property will return the vendor's name ("roguemaster"). This feature was added Feb 7, 2025. The other firmware implementations will return "flipperdevices", "momentum" or "unleashed".
+
+RogueMaster version prior to Feb 7, 2025 will return `undefined`.
+
+```js
+let vendor = flipper.firmwareVendor;
+print("Vend:", vendor); // prints "Vend: roguemaster"
 ```
 
 ## gpio
@@ -946,16 +920,7 @@ storage is used for accessing the SD card in the Flipper Zero.
 - [`virtualQuit`](#storage-virtual-quit)`() : undefined | error`
 
 ### storage-read
-In Version 1.0 (still used by Xtreme) the `read` function reads a file up to 128KB in size and returns the contents as a string.
-
-The first parameter is the path of the file.
-
-```js
-let data = storage.read("/ext/demo.txt");
-print(data);
-```
-
-In Version 2.0 (Momentum and Unleashed) the `read` function reads a file up to 128KB in size, starting at the specified offset and returns the contents as a binary array.
+The `read` function reads a file up to 128KB in size, starting at the specified offset and returns the contents as a binary array.
 
 The first parameter is the path of the file.
 The second parameter is the size to read.
@@ -979,7 +944,7 @@ The `write` function writes a string to a file, returning `true` if successful. 
 
 The first parameter is the path of the file.
 
-The second parameter is the contents to write.  (In version 2, Momentum/RogueMaster you can also write binary data)
+The second parameter is the contents to write.
 
 ```js
 let result = storage.write("/ext/demo.txt", "Hello world");
@@ -1434,8 +1399,8 @@ widget is used for displaying non-blocking UI elements.
 - [`addDisc`](#widget-add-disc)`(x: number, y: number, r: number): number`
 - [`addDot`](#widget-add-dot)`(x: number, y: number): number`
 - [`addFrame`](#widget-add-frame)`(x: number, y: number, w: number, h: number): number`
+- `addIcon` is not supported, use [`addXbm`](#widget-add-xbm)` instead.
 - [`addGlyph`](#widget-add-glyph)`(x: number, y: number, ch: number): number`
-- [`addIcon`](#widget-add-icon)`(x: number, y: number, icon: string): number`
 - [`addLine`](#widget-add-line)`(x1: number, y1: number, x2: number, y2: number): number`
 - [`addRbox`](#widget-add-rbox)`(x: number, y: number, w: number, h: number, r: number): number`
 - [`addRframe`](#widget-add-rframe)`(x: number, y: number, w: number, h: number, r: number): number`
@@ -1544,22 +1509,6 @@ let x=10; // over
 let y=15; // down
 let ch=35; // typically ascii code of glyph.
 let id = widget.addGlyph(x, y, ch); // You can remove later with: remove(id);
-```
-
-### widget-add-icon
-The `addIcon` function will add an icon at (x,y) using the icon specified.  `addIcon` requires the firmware to know the name of the icons, which takes additional memory and may not be possible to implement in all firmware.  For cross-firmware compatibility your script can use [addXbm](#widget-add-xbm) with local .xbm files instead.
-
-The first parameter is the x coordinate. 0 is left most. 127 is right most.
-
-The second parameter is the y coordinate. 0 is top most. 63 is bottom most.
-
-The third parameter is the name of the icon.
-
-```js
-let x=10; // over
-let y=15; // down
-let icon="ButtonUp_7x4";
-let id = widget.addIcon(x, y, icon); // You can remove later with: remove(id);
 ```
 
 ### widget-add-line
