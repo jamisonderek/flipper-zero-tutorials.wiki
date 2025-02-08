@@ -239,6 +239,7 @@ As of Feb 8, 2025 the supported modules are as follows:
 |[dialog](#dialog)|Show dialog, select File|
 |[flipper](#flipper)|Device info|
 |[gpio](#gpio)|Input/Output hardware pins|
+|[i2c](#i2)|I2C hardware protocol|
 |[keyboard](#keyboard)|Text and Byte input (no support for illegalsymbols)|
 |[math](#math)|Math functions|
 |[notification](#notification)|LED sequences|
@@ -642,6 +643,23 @@ let millivolts = gpio.readAnalog("PA7");
 print(to_string(millivolts) + "mV");
 ```
 
+## i2c
+```js
+let i2c = require("i2c");
+```
+
+i2c is used to interface with hardware connected to GPIO that uses the I2C interface.
+
+- [`isDeviceReady`](#i2c-is-device-ready)`(address: number, timeout: number) : bool | error`
+- [`write`](#i2c-write)`(address: number, data:Uint8Array|array of numbers(0x00-0xFF), [timeout: number]) : bool | error`
+- [`read`](#i2c-read)`(address: number, length: number, [timeout: number]) : array of numbers(0x00-0xFF) | error`
+- [`writeRead`](#i2c-write-read)`(address: number, data:Uint8Array|array of numbers(0x00-0xFF), length: number, [timeout: number]) : array of numbers(0x00-0xFF) | error`
+
+### i2c-is-device-ready
+
+### i2c-write
+
+### i2c-write-read
 
 ## keyboard
 ```js
