@@ -7,7 +7,7 @@ Just like JavaScript in the browser, Flipper JS has different levels of support 
 
 When Official firmware added the GUI (user interface) and GPIO (hardware pins) support, they introduced the concept of an **event loop**. Official firmware also changed the function parameters from what Momentum had originally created. These changes were adopted by both Momentum and Unleashed Firmware. RogueMaster has not yet transitioned, so only "older scripts" will function on the RogueMaster implementation.
 
-- [Momentum firmware](https://github.com/Next-Flip/Momentum-Firmware) has the most support for the latest implementation of JavaScript.
+- [Momentum JavaScript](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/JavaScript-%E2%80%90-Momentum) has the most support for the latest implementation of JavaScript.
 - [Unleashed firmware](https://github.com/DarkFlippers/unleashed-firmware/) supports the majority of features. It lacks `usb disk creation` & `virtual storage`. The onscreen keyboard is more limited, so it doesn't have the ability to enter any `illegal symbols`. The asset pack support is different, so icons aren't named (so there is no `widget addIcon`).
 - [Official firmware](https://github.com/flipperdevices/flipperzero-firmware) is missing the same features as Unleashed, but it also lacks BLE Beacon, I2C, SPI, SubGHz, VGM and Widget support.
 - [RogueMaster JavaScript](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/JavaScript-%E2%80%90-RogueMaster) is the **older implementation BEFORE event_loop**. It does support SubGHz, USB Disk, VGM, BadUSB, BLEBeacon, Dialog, GPIO, I2C, Keyboard text input, Keyboard byte input, Serial, SubMenu, TextBox and Widget.
