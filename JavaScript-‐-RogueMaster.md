@@ -1,5 +1,5 @@
 # Overview
-Feb 8, 2025 - RogueMaster does not currently have support for **event_loop** & therefore most of the new JavaScript files (_anything written after October 15, 2024_) will not run on RogueMaster firmware.
+Feb 8, 2025 - RogueMaster does not currently have support for **event_loop** & therefore most of the new JavaScript files (**anything written after October 15, 2024 will not run**) on RogueMaster firmware.
 
 # Capabilities
 Feb 8, 2025 - RogueMaster is running the old (Oct 13, 2024) version of JavaScript. **Newer script will not run!**
