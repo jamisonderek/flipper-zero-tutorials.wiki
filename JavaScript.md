@@ -9,7 +9,7 @@ When Official firmware added the GUI (user interface) and GPIO (hardware pins) s
 
 - [Momentum JavaScript](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/JavaScript-%E2%80%90-Momentum) has the most support for the latest implementation of JavaScript.
 - [Unleashed JavaScript](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/JavaScript-%E2%80%90-Unleashed) supports the majority of features. It lacks `usb disk creation` & `virtual storage`. The onscreen keyboard is more limited, so it doesn't have the ability to enter any `illegal symbols`. The asset pack support is different, so icons aren't named (so there is no `widget addIcon`).
-- [Official firmware](https://github.com/flipperdevices/flipperzero-firmware) is missing the same features as Unleashed, but it also lacks BLE Beacon, I2C, SPI, SubGHz, VGM and Widget support.
+- [Official firmware JavaScript](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/JavaScript-%E2%80%90-Official-Firmware) is missing the same features as Unleashed, but it also lacks BLE Beacon, I2C, SPI, SubGHz, VGM and Widget support.
 - [RogueMaster JavaScript](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/JavaScript-%E2%80%90-RogueMaster) is the **older implementation BEFORE event_loop**. It does support SubGHz, USB Disk, VGM, BadUSB, BLEBeacon, Dialog, GPIO, I2C, Keyboard text input, Keyboard byte input, Serial, SubMenu, TextBox and Widget.
 
 ## Features
