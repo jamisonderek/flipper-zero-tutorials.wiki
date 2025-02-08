@@ -1,6 +1,8 @@
 # Overview
 Feb 8, 2025 - RogueMaster does not currently have support for **event_loop** & therefore most of the new JavaScript files (**anything written after October 15, 2024 will not run**) on RogueMaster firmware.
 
+Example scripts can be found in the RogueMaster firmware under the [js_app/examples](https://github.com/RogueMaster/flipperzero-firmware-wPlugins/tree/420/applications/system/js_app/examples/apps/Scripts) folder. You can also ask people in the [RogueMaster Discord](https://discord.gg/gF2bBUzAFe) server.
+
 # Capabilities
 Feb 8, 2025 - RogueMaster is running the old (Oct 13, 2024) version of JavaScript. **Newer script will not run!**
 - BadUSB keyboard support, including different keyboard layouts.
