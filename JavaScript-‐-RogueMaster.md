@@ -14,6 +14,7 @@ Feb 8, 2025 - RogueMaster is running the old (Oct 13, 2024) version of JavaScrip
 - Expose a virtual USB drive.
 - GPIO for digital input/output.
 - GPIO for analog input.
+- SPI communication with hardware device.
 - Dialog to pick a file.
 - Dialog with Left/Right/Center choices.
 - Menu with items to pick.
