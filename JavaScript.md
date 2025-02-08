@@ -1,8 +1,7 @@
-# JavaScript
-## Overview
+# Overview
 The latest version of firmware now supports running JavaScript applications, using [mjs](https://github.com/cesanta/mjs). This version of JavaScript has some [restrictions](https://github.com/cesanta/mjs?tab=readme-ov-file#restrictions). Scripts are typically saved to the `SD Card/apps/Scripts` folder. You launch JS files by starting at the Main Menu on the Flipper Zero and selecting `Apps`/`Scripts`/_name_.js file. 
 
-## Compatibility
+# Compatibility
 Just like JavaScript in the browser, Flipper JS has different levels of support depending on which firmware you are running on.
 
 When Official firmware added the GUI (user interface) and GPIO (hardware pins) support, they introduced the concept of an **event loop**. Official firmware also changed the function parameters from what Momentum had originally created. These changes were adopted by both Momentum and Unleashed Firmware. RogueMaster has not yet transitioned, so only "older scripts" will function on the RogueMaster implementation.
@@ -12,7 +11,7 @@ When Official firmware added the GUI (user interface) and GPIO (hardware pins) s
 - [Official firmware JavaScript](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/JavaScript-%E2%80%90-Official-Firmware) is missing the same features as Unleashed, but it also lacks BLE Beacon, I2C, SPI, SubGHz, VGM and Widget support.
 - [RogueMaster JavaScript](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/JavaScript-%E2%80%90-RogueMaster) is the **older implementation BEFORE event_loop**. It does support SubGHz, USB Disk, VGM, BadUSB, BLEBeacon, Dialog, GPIO, I2C, Keyboard text input, Keyboard byte input, Serial, SubMenu, TextBox and Widget.
 
-## Features
+# Features
 It depends on your firmware, but this is the current list of capabilities that JavaScript supports on Momentum: (as of Feb 8, 2025)
 
 - BadUSB keyboard support, including different keyboard layouts.
@@ -41,7 +40,7 @@ It depends on your firmware, but this is the current list of capabilities that J
 - See if a Sub-GHz frequency has strong signal on it.
 - Manipulate a virtual USB drive.
 
-### Not supported
+# Not supported
 Here are some examples of features JavaScript on the Flipper cannot currently do.  In some cases, it may be possible to extend the firmware with additional support or to write an FFI (Foreign Function Interface) code that provides access to the needed APIs.  If you have ideas of features you would like supported, please reach out on Discord server (@CodeAllNight) or file an issue on this GitHub repo.
 - d-pad input callbacks
 - Play tones or vibrate
@@ -54,7 +53,7 @@ Here are some examples of features JavaScript on the Flipper cannot currently do
 - Advanced UI screens
 - Precision timer
 
-## Common Script Usage
+# Common Script Usage
 The most common JavaScript pattern in Momentum was for advanced BadUSB scripts. (Extracting payload back onto Flipper Zero, instead of needed a webhook.)
 - Use badusb to connect the keyboard to computer
 - Press `Windows`+`R` and type powershell
