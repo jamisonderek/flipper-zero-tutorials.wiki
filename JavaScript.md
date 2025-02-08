@@ -1,5 +1,7 @@
 # Overview
-The latest version of firmware now supports running JavaScript applications, using [mjs](https://github.com/cesanta/mjs). This version of JavaScript has many [restrictions](https://github.com/cesanta/mjs?tab=readme-ov-file#restrictions). Scripts are typically saved to the `SD Card/apps/Scripts` folder. You launch JS files by starting at the Main Menu on the Flipper Zero and selecting `Apps`/`Scripts`/_name_.js file. 
+The latest version of firmware now supports running JavaScript applications, using [mjs](https://github.com/cesanta/mjs). This version of JavaScript has many [restrictions](https://github.com/cesanta/mjs?tab=readme-ov-file#restrictions). Scripts are typically saved to the `SD Card/apps/Scripts` folder. You launch JS files by starting at the Main Menu on the Flipper Zero and selecting `Apps`/`Scripts`/_name_.js file.
+
+JavaScript files usually have a `.js` file extension. They are text files that can be edited using a text editor. You can even use the mobile phone application to edit your Flipper Zero scripts on your phone. No special tools are required to write JavaScript, however if you write them using VS Code using the cloned firmware project you will get IntelliSense help. When the script runs, mistakes will often show an error message -- [known issue](https://github.com/flipperdevices/flipperzero-firmware/pull/4075).
 
 # Compatibility
 Just like JavaScript in the browser, Flipper JS has different levels of support depending on which firmware you are running on.
