@@ -656,10 +656,41 @@ i2c is used to interface with hardware connected to GPIO that uses the I2C inter
 - [`writeRead`](#i2c-write-read)`(address: number, data:Uint8Array|array of numbers(0x00-0xFF), length: number, [timeout: number]) : array of numbers(0x00-0xFF) | error`
 
 ### i2c-is-device-ready
+The `isDeviceReady` function return true if a device is found at the address specified.
+
+```js
+bool foundDevice = i2c.isDeviceReady(0x42, 5);
+```
 
 ### i2c-write
+The `write` function is used to send data to the device.
+
+```js
+i2c.write(addr, [0x00, 0x00, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47]);
+// or
+i2c.write(addr, Uint8Array([0x00, 0x00, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46, 0x47]));
+```
+
+### i2c-read
+The `read` function is used to read data from the device.
+
+```js
+let data_buf = i2c.read(addr, 2);
+let data = Uint8Array(data_buf);
+print("Read bytes: " + to_string(data.length));
+for (let i = 0; i < data.length; i++) {
+   print("data[" + to_string(i) + "] = " + to_hex_string(data[i]));
+}
+```
 
 ### i2c-write-read
+The `writeRead` function is used to send data to the device, then read a response.
+
+```js
+let data_buf = i2c.writeRead(addr, [0x00, 0x01], 3, 100);
+let data = Uint8Array(data_buf);
+```
+
 
 ## keyboard
 ```js
