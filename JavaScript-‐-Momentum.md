@@ -61,3 +61,22 @@ Features supported by `doesSdkSupport` and `checkSdkFeatures` are:
 - **Modules**: "blebeacon", "i2c", "spi", "subghz", "usbdisk", "vgm", "widget".
 - **Functions**: "gui-textinput-illegalsymbols", "storage-virtual", "usbdisk-createimage", "widget-addicon".
 
+
+
+# Common Script Usage
+The most common JavaScript pattern that I've seen used in Momentum firmware was for advanced BadUSB scripts. Momentum supports **"storage-virtual"** and **"usbdisk-createimage"** making it possible to copy payloads from the Flipper Zero onto the host computer and to also exfil payloads back onto the Flipper Zero, instead of needed to send to a webhook.
+
+- Use badusb to connect the keyboard to computer
+- Press `Windows`+`R` and type powershell
+- Runs the following badusb script (which starts executing after the entire script is entered): 
+  - tell user to close window when window closes
+  - sleep 10 seconds
+  - find "Flipper Mass Storage" drive
+  - run commands (sometimes from USB drive, sometimes locally)
+  - copy output to USB drive
+  - delete MRU and history
+  - close window
+- Attach USB drive
+- Wait for USB drive to be ejected
+- Stop USB drive
+
