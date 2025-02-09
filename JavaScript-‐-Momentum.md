@@ -13,7 +13,6 @@ Feb 8, 2025 - Momentum runs the latest Flipper Zero JavaScript. **Scripts made b
 - Read and write to serial port (TX/RX or C1/C0 pins).
 - GPIO for digital input/output.
 - GPIO for analog input.
-- I2C and SPI support. **"i2c"**, **"spi"**
 - Run a function when GPIO pin transitions value.
 - Run a function after a specific amount of time.
 - File Picker dialog to pick a file.
@@ -22,13 +21,14 @@ Feb 8, 2025 - Momentum runs the latest Flipper Zero JavaScript. **Scripts made b
 - Submenu with items to pick.
 - On-screen keyboard for text input or byte input.
 - Dynamic textbox (update text contents while app still running).
-- Get the pitch, roll and yaw of the Video Game Module (VGM) **"vgm"**
-- Widget support for rending more complex screens. **"widget"**
 - Success/Error notifications.
 - Math functions.
 - Get the battery level of the Flipper.
 - Get the name of the Flipper.
 - Conditional logic, Loops, Number to String, String to Number.
+- I2C and SPI support. **"i2c"**, **"spi"**
+- Get the pitch, roll and yaw of the Video Game Module (VGM) **"vgm"**
+- Widget support for rending more complex screens. **"widget"**
 - BLE Beacon support. **"blebeacon"**
 - Transmit a Sub-GHz file. **"subghz"**
 - See if a Sub-GHz frequency has strong signal on it. **"subghz"**
