@@ -124,13 +124,22 @@ You import modules using the `require` function. This is typically done at the t
 // import modules
 let eventLoop = require("event_loop");
 let gui = require("gui");
-let loadingView = require("gui/loading");
 let submenuView = require("gui/submenu");
-let emptyView = require("gui/empty_screen");
 let textInputView = require("gui/text_input");
-let byteInputView = require("gui/byte_input");
-let textBoxView = require("gui/text_box");
 let dialogView = require("gui/dialog");
-let filePicker = require("gui/file_picker");
 let flipper = require("flipper");
 ```
+
+## Comparison
+In Flipper JavaScript you must use `===` to test for equality and `!==` to test for not equal.
+
+```js
+if (index === 1) {
+   print("Hello");
+} if (index !== 2) {
+   die("Invalid index: "+index.toString());
+} else {
+   print("World!");
+}
+```
+
