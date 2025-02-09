@@ -120,6 +120,7 @@ You import modules using the `require` function. This is typically done at the t
 
 **NOTE:** Before you import the `gui` module or the `gpio` module, you must first `let eventLoop = require("event_loop");`. If the event_loop is not already loaded, the script will fail.
 
+```js
 // import modules
 let eventLoop = require("event_loop");
 let gui = require("gui");
@@ -132,3 +133,4 @@ let textBoxView = require("gui/text_box");
 let dialogView = require("gui/dialog");
 let filePicker = require("gui/file_picker");
 let flipper = require("flipper");
+```
