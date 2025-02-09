@@ -6,14 +6,14 @@ Example scripts can be found in the Momentum firmware under the [js_app/examples
 Flipper Zero uses [mjs](https://github.com/cesanta/mjs). This version of JavaScript has many [restrictions](https://github.com/cesanta/mjs?tab=readme-ov-file#restrictions). Scripts are typically saved to the `SD Card/apps/Scripts` folder. You launch JS files by starting at the Main Menu on the Flipper Zero and selecting `Apps`/`Scripts`/_name_.js file.
 
 # Capabilities
-Feb 8, 2025 - Momentum runs the latest Flipper Zero JavaScript. ** Scripts made before Oct 15, 2024 will not run!**
+Feb 8, 2025 - Momentum runs the latest Flipper Zero JavaScript. **Scripts made before Oct 15, 2024 will not run!**
 - CLI support (from a CLI window run the "js" command).
 - BadUSB keyboard support, including different keyboard layouts.
 - Read and write to files on the Flipper.
 - Read and write to serial port (TX/RX or C1/C0 pins).
 - GPIO for digital input/output.
 - GPIO for analog input.
-- I2C and SPI support.
+- I2C and SPI support. **"i2c"**, **"spi"**
 - Run a function when GPIO pin transitions value.
 - Run a function after a specific amount of time.
 - File Picker dialog to pick a file.
@@ -22,17 +22,17 @@ Feb 8, 2025 - Momentum runs the latest Flipper Zero JavaScript. ** Scripts made 
 - Submenu with items to pick.
 - On-screen keyboard for text input or byte input.
 - Dynamic textbox (update text contents while app still running).
-- Get the pitch, roll and yaw of the Video Game Module (VGM)
-- Widget support for rending more complex screens.
+- Get the pitch, roll and yaw of the Video Game Module (VGM) **"vgm"**
+- Widget support for rending more complex screens. **"widget"**
 - Success/Error notifications.
 - Math functions.
 - Get the battery level of the Flipper.
 - Get the name of the Flipper.
 - Conditional logic, Loops, Number to String, String to Number.
-- BLE Beacon support.
-- Transmit a Sub-GHz file.
-- See if a Sub-GHz frequency has strong signal on it.
-- Manipulate a virtual USB drive.
+- BLE Beacon support. **"blebeacon"**
+- Transmit a Sub-GHz file. **"subghz"**
+- See if a Sub-GHz frequency has strong signal on it. **"subghz"**
+- Manipulate a virtual USB drive. **"usbdisk"**
 
 ## Vs Official firmware
 As of Feb 8, 2025, the following features are only in Momentum:
