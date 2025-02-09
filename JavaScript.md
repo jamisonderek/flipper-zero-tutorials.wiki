@@ -31,7 +31,7 @@ It depends on your firmware, but this is the current list of capabilities that J
 - On-screen keyboard for text input or byte input.
 - Dynamic textbox (update text contents while app still running).
 - Get the pitch, roll and yaw of the Video Game Module (VGM)
-- Widget support for rending more complex screens.
+- Widget support for rendering more complex screens.
 - Success/Error notifications.
 - Math functions.
 - Get the battery level of the Flipper.
