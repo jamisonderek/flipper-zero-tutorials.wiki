@@ -6,12 +6,19 @@ JavaScript files usually have a `.js` file extension. They are text files that c
 # Compatibility
 Just like JavaScript in the browser, Flipper JS has different levels of support depending on which firmware you are running on.
 
+Feb 8, 2025 - **Scripts written for RogueMaster will not work in any other firmware. Scripts written for any other firmware will not work in RogueMaster.**
+
 When Official firmware added the GUI (user interface) and GPIO (hardware pins) support, they introduced the concept of an **event loop**. Official firmware also changed the function parameters from what Momentum had originally created. These changes were adopted by both Momentum and Unleashed Firmware. RogueMaster has not yet transitioned, so only "older scripts" will function on the RogueMaster implementation.
 
 - [Momentum JavaScript](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/JavaScript-%E2%80%90-Momentum) has the most support for the latest implementation of JavaScript.
 - [Unleashed JavaScript](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/JavaScript-%E2%80%90-Unleashed) supports the majority of features. It lacks `usb disk creation` & `virtual storage`. The onscreen keyboard is more limited, so it doesn't have the ability to enter any `illegal symbols`. The asset pack support is different, so icons aren't named (so there is no `widget addIcon`).
 - [Official firmware JavaScript](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/JavaScript-%E2%80%90-Official-Firmware) is missing the same features as Unleashed, but it also lacks BLE Beacon, I2C, SPI, SubGHz, VGM and Widget support.
 - [RogueMaster JavaScript](https://github.com/jamisonderek/flipper-zero-tutorials/wiki/JavaScript-%E2%80%90-RogueMaster) is the **older implementation BEFORE event_loop**. It does support SubGHz, USB Disk, VGM, BadUSB, BLEBeacon, Dialog, GPIO, I2C, Keyboard text input, Keyboard byte input, Serial, SubMenu, TextBox and Widget.
+
+You can use `flipper.firmwareVendor` to get the name of the firmware you are running ("flipperdevices", "momentum", "unleashed", "roguemaster"). This can be helpful to load a different script, such as one written specifically for roguemaster.
+
+You can use `if (doesSdkSupport(["feature-name"])) { ... }` to check if a feature is supported in your firmware. You can use `checkSdkFeatures(["feature1", "feature2"])` near the beginning of your script, which will show a warning to the user that these features are not available in their firmware distribution. (note: these APIs are not supported by RogueMaster firmware.)
+
 
 # Features
 It depends on your firmware, but this is the current list of capabilities that JavaScript supports on Momentum: (as of Feb 8, 2025)
