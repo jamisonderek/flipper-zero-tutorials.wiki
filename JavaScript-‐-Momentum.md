@@ -80,3 +80,55 @@ The most common JavaScript pattern that I've seen used in Momentum firmware was 
 - Wait for USB drive to be ejected
 - Stop USB drive
 
+# Concepts
+Flipper Zero uses [mjs](https://github.com/cesanta/mjs). This version of JavaScript has many [restrictions](https://github.com/cesanta/mjs?tab=readme-ov-file#restrictions). The JavaScript scripts are text files with a `.js` file extension stored in the `SD Card/apps/Scripts` folder. You launch JS files by starting at the Main Menu on the Flipper Zero and selecting `Apps`/`Scripts`/_name_.js file. You can use any text editor, including the mobile phone app, to edit the files.
+
+## Let keyword
+Variables are defined using the `let` keyword. You should always use the `let` keyword (instead of `var` or other techniques).
+
+```js
+let msg = "Hello"; // defines a variable named msg.
+print(msg.toUpperCase());
+```
+
+## Validate support
+The top of your script should use the `checkSdkFeatures` to validate the required APIs exist. See the [Best Practices](#best-practices) section above.
+If the feature is optional but not available on all firmware, you should use `doesSdkSupport` to test for the feature.
+
+```js
+// This script mounts a 1MB image. 
+// If the image doesn't exist, it will be created.
+checkSdkFeatures(["storage-virtual");
+let storage = require("storage");
+let usbdisk = require("usbdisk");
+let imagePath = "/ext/apps_data/mass_storage/1MB.img";
+let imageSize = 1 * 1024 * 1024;
+
+if (doesSdkSupport(["usbdisk-createimage"])) {
+    print("Creating disk image...");
+    usbdisk.createImage(imagePath, imageSize);
+}
+
+// should be do a storage.fileExists(image) to confirm the file exists?
+
+storage.virtualInit(imagePath);
+storage.virtualMount();
+```
+
+## Import modules
+You import modules using the `require` function. This is typically done at the top of the file.
+
+**NOTE:** Before you import the `gui` module or the `gpio` module, you must first `let eventLoop = require("event_loop");`. If the event_loop is not already loaded, the script will fail.
+
+// import modules
+let eventLoop = require("event_loop");
+let gui = require("gui");
+let loadingView = require("gui/loading");
+let submenuView = require("gui/submenu");
+let emptyView = require("gui/empty_screen");
+let textInputView = require("gui/text_input");
+let byteInputView = require("gui/byte_input");
+let textBoxView = require("gui/text_box");
+let dialogView = require("gui/dialog");
+let filePicker = require("gui/file_picker");
+let flipper = require("flipper");
