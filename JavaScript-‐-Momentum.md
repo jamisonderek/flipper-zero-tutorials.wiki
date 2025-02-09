@@ -92,7 +92,7 @@ print(msg.toUpperCase());
 ```
 
 ## Validate support
-The top of your script should use the `checkSdkFeatures` to validate the required APIs exist. See the [Best Practices](#best-practices) section above.
+The top of your script should use the `checkSdkFeatures` to validate the required APIs exist. See the [Best Practice](#best-practice) section above.
 If the feature is optional but not available on all firmware, you should use `doesSdkSupport` to test for the feature.
 
 ```js
