@@ -122,12 +122,13 @@ You import modules using the `require` function. This is typically done at the t
 
 ```js
 // import modules
-let eventLoop = require("event_loop");
-let gui = require("gui");
+let eventLoop = require("event_loop"); // you MUST require this before "gui" or "gpio".
+let gui = require("gui"); // you MUST require this before any "gui/{module}".
 let submenuView = require("gui/submenu");
 let textInputView = require("gui/text_input");
 let dialogView = require("gui/dialog");
 let flipper = require("flipper");
+let gpio = require("gpio");
 ```
 
 ## Comparison
