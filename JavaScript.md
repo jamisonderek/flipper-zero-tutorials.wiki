@@ -15,13 +15,12 @@ When Official firmware added the GUI (user interface) and GPIO (hardware pins) s
 
 # Features
 It depends on your firmware, but this is the current list of capabilities that JavaScript supports on Momentum: (as of Feb 8, 2025)
-
 - BadUSB keyboard support, including different keyboard layouts.
 - Read and write to files on the Flipper.
 - Read and write to serial port (TX/RX or C1/C0 pins).
 - GPIO for digital input/output.
 - GPIO for analog input.
-- I2C and SPI support.
+- I2C and SPI support. **"i2c"**, **"spi"**
 - Run a function when GPIO pin transitions value.
 - Run a function after a specific amount of time.
 - File Picker dialog to pick a file.
@@ -30,17 +29,18 @@ It depends on your firmware, but this is the current list of capabilities that J
 - Submenu with items to pick.
 - On-screen keyboard for text input or byte input.
 - Dynamic textbox (update text contents while app still running).
-- Get the pitch, roll and yaw of the Video Game Module (VGM)
-- Widget support for rendering more complex screens.
+- Get the pitch, roll and yaw of the Video Game Module (VGM) **"vgm"**
+- Widget support for rendering more complex screens. **"widget"**
 - Success/Error notifications.
 - Math functions.
 - Get the battery level of the Flipper.
 - Get the name of the Flipper.
+- Get the name ("flipperdevices", "roguemaster", "momentum", "unleashed") of the firmware.
 - Conditional logic, Loops, Number to String, String to Number.
-- BLE Beacon support.
-- Transmit a Sub-GHz file.
-- See if a Sub-GHz frequency has strong signal on it.
-- Manipulate a virtual USB drive.
+- BLE Beacon support. **"blebeacon"**
+- Transmit a Sub-GHz file. **"subghz"**
+- See if a Sub-GHz frequency has strong signal on it. **"subghz"**
+- Manipulate a virtual USB drive. **"storage-virtual"**, **"usbdisk-createimage"**
 
 # Not supported
 Here are some examples of features JavaScript on the Flipper cannot currently do.  In some cases, it may be possible to extend the firmware with additional support or to write an FFI (Foreign Function Interface) code that provides access to the needed APIs.  If you have ideas of features you would like supported, please reach out on Discord server (@CodeAllNight) or file an issue on this GitHub repo.
