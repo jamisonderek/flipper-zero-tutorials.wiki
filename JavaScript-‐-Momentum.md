@@ -35,24 +35,29 @@ Feb 8, 2025 - Momentum runs the latest Flipper Zero JavaScript. ** Scripts made 
 - Manipulate a virtual USB drive.
 
 ## Vs Official firmware
-As of Feb 8, 2025:
+As of Feb 8, 2025, the following features are only in Momentum:
 - CLI support (from a CLI window run the "js" command).
-- I2C support.
-- SPI support.
-- Get the pitch, roll and yaw of the Video Game Module (VGM)
-- Widget support for rendering more complex screens.
-- BLE Beacon support.
-- Transmit a Sub-GHz file.
-- See if a Sub-GHz frequency has strong signal on it.
-- Manipulate a virtual USB drive.
-- TextInput supports show/hide "illegal symbols".
+- I2C support. **"i2c"**
+- SPI support. **"spi"**
+- Get the pitch, roll and yaw of the Video Game Module (VGM). **"vgm"**
+- Widget support for rendering more complex screens. **"widget"**
+- BLE Beacon support. **"blebeacon"**
+- Transmit a Sub-GHz file. **"subghz"**
+- See if a Sub-GHz frequency has strong signal on it. **"subghz"**
+- Manipulate a virtual USB drive. **"usbdisk"**
+- TextInput supports show/hide "illegal symbols" (keyboard lacks symbols). **"gui-textinput-illegalsymbols"**
+
+## Vs Unleashed firmware
+As of Feb 8, 2025, the following features are only in Momentum:
+- Manipulate a virtual USB drive. **"usbdisk"**
+- TextInput supports show/hide "illegal symbols" (keyboard lacks symbols). **"gui-textinput-illegalsymbols"**
 
 # Best Practice
-Scripts made for Official Flipper Zero JS SDK will work on Momentum Firmware too.
-If you use extra features provided by Momentum, you are encouraged to use syntax like
-`if (doesSdkSupport(["feature-name"])) { ... }` so that your JS app can work on Official
-Firmware too, aswell as all other compliant Custom Firmwares. If some of those extra
-features are essential to the functionality of your app, you can use `checkSdkFeatures(["feature1", "feature2"])`
-near the beginning of your script, which will show a warning to the user that these features
-are not available in their firmware distribution.
+Feb 8, 2025 - Scripts written for RogueMaster will not work in Momentum. Scripts written for Momentum will not work in RogueMaster.
+
+Scripts made for Official Flipper Zero JavaScript will work on Momentum Firmware too. If you use extra features provided by Momentum, you are encouraged to use syntax like `if (doesSdkSupport(["feature-name"])) { ... }` so that your JS app can work on Official Firmware too. If some of those extra features are essential to the functionality of your app, you can use `checkSdkFeatures(["feature1", "feature2"])` near the beginning of your script, which will show a warning to the user that these features are not available in their firmware distribution.
+
+Features supported by `doesSdkSupport` and `checkSdkFeatures` are: 
+- **Modules**: "blebeacon", "i2c", "spi", "subghz", "usbdisk", "vgm", "widget".
+- **Functions**: "gui-textinput-illegalsymbols", "storage-virtual", "usbdisk-createimage", "widget-addicon".
 
