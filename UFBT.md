@@ -14,6 +14,9 @@ You can find installation directions on the [official project](https://github.co
 # Changing channel
 `ufbt update --channel=[dev|rc|release]` will change which release channel you are using. If your Flipper is running a different channel than uFBT you may see API compatibility errors.
 
+# Changing branches
+`ufbt update -b branchname` will change to the branch name. This is helpful if you want to change to a named branch. For example, `ufbt update -b 1.1.2-rc` will switch to using branch index https://update.flipperzero.one/builds/firmware/1.1.2-rc/ for the SDK definitions.
+
 # Switching target Firmware
 ## Official firmware
 `ufbt update --index-url=https://update.flipperzero.one/firmware/directory.json`
