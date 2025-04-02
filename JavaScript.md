@@ -27,6 +27,7 @@ It depends on your firmware, but this is the current list of capabilities that J
 - Read and write to serial port (TX/RX or C1/C0 pins).
 - GPIO for digital input/output.
 - GPIO for analog input.
+- "PWM" support (required latest dev or MNTM-010 or greater).
 - I2C and SPI support. **"i2c"**, **"spi"**
 - Run a function when GPIO pin transitions value.
 - Run a function after a specific amount of time.
